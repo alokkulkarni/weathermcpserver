@@ -1,0 +1,591 @@
+{
+  "test_cases": [
+    {
+      "acceptance_criteria_id": "AC-001-2",
+      "automation_status": "automated",
+      "description": "Integration test for email verification workflow including email service interaction",
+      "estimated_execution_time": "5 minutes",
+      "expected_results": [
+        "Email verification request triggers email service",
+        "Verification email is sent successfully",
+        "Email contains valid verification token",
+        "Token verification activates account",
+        "Account status changes from pending to active"
+      ],
+      "name": "Email Verification Integration",
+      "preconditions": "Email service is configured and accessible, SMTP server is available",
+      "priority": "high",
+      "story_id": "STORY-001",
+      "tags": [
+        "integration",
+        "email",
+        "verification"
+      ],
+      "test_data": {
+        "email": "integration@test.com",
+        "email_service_endpoint": "/api/email/send",
+        "verification_endpoint": "/api/auth/verify"
+      },
+      "test_id": "TC-INT-001-2.1",
+      "test_steps": [
+        "Register new user",
+        "Verify email service receives verification request",
+        "Check email is queued for sending",
+        "Simulate email delivery",
+        "Extract verification token from email",
+        "Call verification endpoint with token",
+        "Verify account activation"
+      ],
+      "test_type": "integration"
+    },
+    {
+      "acceptance_criteria_id": "AC-001-4",
+      "automation_status": "automated",
+      "description": "Integration test for rate limiting across authentication service and security middleware",
+      "estimated_execution_time": "4 minutes",
+      "expected_results": [
+        "Multiple login attempts are tracked",
+        "Rate limiting triggers after threshold",
+        "Security service logs suspicious activity",
+        "Temporary account lockout is enforced",
+        "Lockout expires after configured time"
+      ],
+      "name": "Authentication Rate Limiting Integration",
+      "preconditions": "Rate limiting service is configured, security monitoring is active",
+      "priority": "high",
+      "story_id": "STORY-001",
+      "tags": [
+        "integration",
+        "security",
+        "rate-limiting"
+      ],
+      "test_data": {
+        "lockout_duration": "15 minutes",
+        "max_attempts": 5,
+        "test_email": "ratelimit@test.com",
+        "test_interval": "1 minute"
+      },
+      "test_id": "TC-INT-001-4.1",
+      "test_steps": [
+        "Attempt multiple failed logins",
+        "Verify rate limiting service tracks attempts",
+        "Check security service receives alerts",
+        "Confirm account lockout is applied",
+        "Wait for lockout expiration",
+        "Verify normal login is restored"
+      ],
+      "test_type": "integration"
+    },
+    {
+      "acceptance_criteria_id": "AC-002-3",
+      "automation_status": "automated",
+      "description": "Integration test for inventory tracking across product, order, and stock management services",
+      "estimated_execution_time": "6 minutes",
+      "expected_results": [
+        "Product inventory is synchronized across services",
+        "Purchase orders decrease inventory correctly",
+        "Low stock alerts are triggered",
+        "Inventory updates are atomic",
+        "Stock levels are consistent"
+      ],
+      "name": "Product Inventory Management Integration",
+      "preconditions": "Product service, order service, and inventory service are running",
+      "priority": "high",
+      "story_id": "STORY-002",
+      "tags": [
+        "integration",
+        "inventory",
+        "product"
+      ],
+      "test_data": {
+        "initial_stock": 100,
+        "low_stock_threshold": 10,
+        "order_quantity": 95,
+        "product_id": "PROD-INT-001"
+      },
+      "test_id": "TC-INT-002-3.1",
+      "test_steps": [
+        "Create product with initial inventory",
+        "Place order that reduces stock below threshold",
+        "Verify inventory service updates stock levels",
+        "Check low stock alert is generated",
+        "Confirm order service receives updated inventory",
+        "Validate stock consistency across services"
+      ],
+      "test_type": "integration"
+    },
+    {
+      "acceptance_criteria_id": "AC-002-6",
+      "automation_status": "automated",
+      "description": "Integration test for image upload workflow including storage service and CDN",
+      "estimated_execution_time": "4 minutes",
+      "expected_results": [
+        "Image upload to storage service succeeds",
+        "Image metadata is saved to database",
+        "CDN receives image for distribution",
+        "Image URLs are accessible",
+        "Image processing completes successfully"
+      ],
+      "name": "Product Image Upload Integration",
+      "preconditions": "Storage service and CDN are configured, image processing service is available",
+      "priority": "medium",
+      "story_id": "STORY-002",
+      "tags": [
+        "integration",
+        "image",
+        "storage"
+      ],
+      "test_data": {
+        "cdn_endpoint": "https://cdn.example.com",
+        "image_file": "test_product.jpg",
+        "storage_service": "/api/storage/upload"
+      },
+      "test_id": "TC-INT-002-6.1",
+      "test_steps": [
+        "Upload product image via API",
+        "Verify image is stored in storage service",
+        "Check image metadata in database",
+        "Confirm CDN receives image",
+        "Validate image URL accessibility",
+        "Test image processing completion"
+      ],
+      "test_type": "integration"
+    },
+    {
+      "acceptance_criteria_id": "AC-003-2",
+      "automation_status": "automated",
+      "description": "Integration test for cart persistence across user sessions and database",
+      "estimated_execution_time": "5 minutes",
+      "expected_results": [
+        "Cart data is saved to database",
+        "User session manages cart state",
+        "Cart survives browser restart",
+        "Data consistency is maintained",
+        "Session timeout handling works"
+      ],
+      "name": "Shopping Cart Session Persistence Integration",
+      "preconditions": "Database is available, session management service is running",
+      "priority": "high",
+      "story_id": "STORY-003",
+      "tags": [
+        "integration",
+        "cart",
+        "session"
+      ],
+      "test_data": {
+        "cart_items": [
+          {
+            "product_id": "PROD-001",
+            "quantity": 2
+          },
+          {
+            "product_id": "PROD-002",
+            "quantity": 1
+          }
+        ],
+        "session_timeout": "30 minutes",
+        "user_id": "USER-INT-001"
+      },
+      "test_id": "TC-INT-003-2.1",
+      "test_steps": [
+        "Login user and add items to cart",
+        "Verify cart data in database",
+        "Simulate session termination",
+        "Restart user session",
+        "Check cart restoration from database",
+        "Validate cart data integrity"
+      ],
+      "test_type": "integration"
+    },
+    {
+      "acceptance_criteria_id": "AC-004-2",
+      "automation_status": "automated",
+      "description": "Integration test for payment processing with multiple payment gateways",
+      "estimated_execution_time": "7 minutes",
+      "expected_results": [
+        "Credit card payment processes through gateway",
+        "PayPal payment redirects and processes",
+        "Payment confirmations are received",
+        "Order status updates correctly",
+        "Payment records are stored"
+      ],
+      "name": "Multiple Payment Methods Integration",
+      "preconditions": "Payment gateways are configured, test payment methods are available",
+      "priority": "critical",
+      "story_id": "STORY-004",
+      "tags": [
+        "integration",
+        "payment",
+        "gateway"
+      ],
+      "test_data": {
+        "credit_card": {
+          "cvv": "123",
+          "expiry": "12/25",
+          "number": "4111111111111111"
+        },
+        "order_total": 99.99,
+        "paypal_sandbox": true
+      },
+      "test_id": "TC-INT-004-2.1",
+      "test_steps": [
+        "Initiate checkout with order",
+        "Test credit card payment flow",
+        "Verify gateway communication",
+        "Test PayPal payment flow",
+        "Check payment confirmation receipt",
+        "Validate order status update"
+      ],
+      "test_type": "integration"
+    },
+    {
+      "acceptance_criteria_id": "AC-004-4",
+      "automation_status": "automated",
+      "description": "Integration test for order confirmation email workflow",
+      "estimated_execution_time": "4 minutes",
+      "expected_results": [
+        "Order confirmation triggers email service",
+        "Email template is populated correctly",
+        "Email is queued and sent",
+        "Customer receives confirmation",
+        "Email contains all order details"
+      ],
+      "name": "Order Confirmation Email Integration",
+      "preconditions": "Email service is configured, order processing is complete",
+      "priority": "high",
+      "story_id": "STORY-004",
+      "tags": [
+        "integration",
+        "email",
+        "order"
+      ],
+      "test_data": {
+        "customer_email": "customer@test.com",
+        "order_details": {
+          "items": [
+            {
+              "name": "Test Product",
+              "price": 29.99,
+              "quantity": 2
+            }
+          ],
+          "order_id": "ORD-INT-001",
+          "total": 59.98
+        }
+      },
+      "test_id": "TC-INT-004-4.1",
+      "test_steps": [
+        "Complete successful payment",
+        "Verify order confirmation trigger",
+        "Check email service receives request",
+        "Validate email template population",
+        "Confirm email delivery",
+        "Verify email content accuracy"
+      ],
+      "test_type": "integration"
+    },
+    {
+      "acceptance_criteria_id": "AC-004-6",
+      "automation_status": "automated",
+      "description": "Integration test for order data storage across order and customer service systems",
+      "estimated_execution_time": "5 minutes",
+      "expected_results": [
+        "Order data is stored in order database",
+        "Customer service can access order history",
+        "Order tracking information is linked",
+        "Data consistency across systems",
+        "Order status updates propagate"
+      ],
+      "name": "Order Data Storage Integration",
+      "preconditions": "Order service and customer service databases are available",
+      "priority": "high",
+      "story_id": "STORY-004",
+      "tags": [
+        "integration",
+        "order",
+        "database"
+      ],
+      "test_data": {
+        "customer_id": "CUST-INT-001",
+        "order_data": {
+          "billing_address": "123 Test St",
+          "items": [
+            {
+              "product_id": "PROD-001",
+              "quantity": 1
+            }
+          ],
+          "payment_method": "credit_card",
+          "shipping_address": "123 Test St"
+        }
+      },
+      "test_id": "TC-INT-004-6.1",
+      "test_steps": [
+        "Process complete order",
+        "Verify order storage in database",
+        "Check customer service data access",
+        "Validate order tracking setup",
+        "Test cross-system data consistency",
+        "Confirm status update propagation"
+      ],
+      "test_type": "integration"
+    },
+    {
+      "acceptance_criteria_id": "AC-005-2",
+      "automation_status": "automated",
+      "description": "Integration test for real-time order status updates across tracking systems",
+      "estimated_execution_time": "6 minutes",
+      "expected_results": [
+        "Order status changes trigger updates",
+        "Customer interface shows current status",
+        "Tracking service provides real-time data",
+        "Status history is maintained",
+        "Notifications are sent for status changes"
+      ],
+      "name": "Real-time Order Status Integration",
+      "preconditions": "Order tracking service and notification service are running",
+      "priority": "high",
+      "story_id": "STORY-005",
+      "tags": [
+        "integration",
+        "tracking",
+        "real-time"
+      ],
+      "test_data": {
+        "order_id": "ORD-TRACK-001",
+        "status_updates": [
+          "processing",
+          "shipped",
+          "out_for_delivery",
+          "delivered"
+        ],
+        "tracking_service": "/api/tracking"
+      },
+      "test_id": "TC-INT-005-2.1",
+      "test_steps": [
+        "Create order with tracking",
+        "Simulate status change to 'shipped'",
+        "Verify real-time update propagation",
+        "Check customer interface update",
+        "Validate notification delivery",
+        "Test status history maintenance"
+      ],
+      "test_type": "integration"
+    },
+    {
+      "acceptance_criteria_id": "AC-005-3",
+      "automation_status": "automated",
+      "description": "Integration test for shipping information integration with carrier services",
+      "estimated_execution_time": "5 minutes",
+      "expected_results": [
+        "Shipping service integrates with carriers",
+        "Tracking numbers are retrieved",
+        "Shipping information is updated",
+        "Carrier API calls succeed",
+        "Customer receives tracking details"
+      ],
+      "name": "Shipping Information Integration",
+      "preconditions": "Shipping carrier APIs are accessible, order fulfillment service is running",
+      "priority": "medium",
+      "story_id": "STORY-005",
+      "tags": [
+        "integration",
+        "shipping",
+        "carrier"
+      ],
+      "test_data": {
+        "carrier": "FedEx",
+        "order_id": "ORD-SHIP-001",
+        "shipping_method": "standard",
+        "tracking_api": "/api/carrier/track"
+      },
+      "test_id": "TC-INT-005-3.1",
+      "test_steps": [
+        "Process order for shipping",
+        "Call carrier API for tracking number",
+        "Verify tracking number assignment",
+        "Check shipping information update",
+        "Validate customer notification",
+        "Test tracking number accessibility"
+      ],
+      "test_type": "integration"
+    },
+    {
+      "acceptance_criteria_id": "AC-005-4",
+      "automation_status": "automated",
+      "description": "Integration test for order status notification email workflow",
+      "estimated_execution_time": "4 minutes",
+      "expected_results": [
+        "Order status changes trigger emails",
+        "Email service processes notifications",
+        "Customers receive status updates",
+        "Email content matches order status",
+        "Delivery tracking works correctly"
+      ],
+      "name": "Order Status Notification Integration",
+      "preconditions": "Email service and order tracking service are configured",
+      "priority": "medium",
+      "story_id": "STORY-005",
+      "tags": [
+        "integration",
+        "notification",
+        "email"
+      ],
+      "test_data": {
+        "customer_email": "status@test.com",
+        "notification_types": [
+          "order_confirmed",
+          "order_shipped",
+          "order_delivered"
+        ],
+        "order_id": "ORD-NOTIFY-001"
+      },
+      "test_id": "TC-INT-005-4.1",
+      "test_steps": [
+        "Update order status to 'shipped'",
+        "Verify notification trigger",
+        "Check email service receives request",
+        "Validate email template selection",
+        "Confirm email delivery",
+        "Test email content accuracy"
+      ],
+      "test_type": "integration"
+    },
+    {
+      "acceptance_criteria_id": "AC-006-1",
+      "automation_status": "automated",
+      "description": "Integration test for user behavior tracking across analytics and recommendation services",
+      "estimated_execution_time": "6 minutes",
+      "expected_results": [
+        "User actions are tracked by analytics",
+        "Behavior data feeds recommendation engine",
+        "Purchase history is recorded",
+        "Browsing patterns are analyzed",
+        "Data flows between services correctly"
+      ],
+      "name": "User Behavior Tracking Integration",
+      "preconditions": "Analytics service and recommendation engine are running",
+      "priority": "high",
+      "story_id": "STORY-006",
+      "tags": [
+        "integration",
+        "analytics",
+        "tracking"
+      ],
+      "test_data": {
+        "analytics_endpoint": "/api/analytics/track",
+        "recommendation_endpoint": "/api/recommendations",
+        "user_actions": [
+          "view_product",
+          "add_to_cart",
+          "purchase"
+        ],
+        "user_id": "USER-TRACK-001"
+      },
+      "test_id": "TC-INT-006-1.1",
+      "test_steps": [
+        "Simulate user browsing behavior",
+        "Verify analytics service captures events",
+        "Check data flow to recommendation engine",
+        "Validate behavior pattern analysis",
+        "Test recommendation generation",
+        "Confirm cross-service data consistency"
+      ],
+      "test_type": "integration"
+    },
+    {
+      "acceptance_criteria_id": "AC-007-5",
+      "automation_status": "automated",
+      "description": "Integration test for review statistics influencing search ranking system",
+      "estimated_execution_time": "5 minutes",
+      "expected_results": [
+        "Review ratings update product scores",
+        "Search service receives rating updates",
+        "Product rankings are recalculated",
+        "Search results reflect new rankings",
+        "Rating changes propagate correctly"
+      ],
+      "name": "Review Search Ranking Integration",
+      "preconditions": "Review service and search service are integrated",
+      "priority": "medium",
+      "story_id": "STORY-007",
+      "tags": [
+        "integration",
+        "review",
+        "search"
+      ],
+      "test_data": {
+        "product_id": "PROD-REVIEW-001",
+        "review_ratings": [
+          5,
+          4,
+          5,
+          3,
+          4
+        ],
+        "search_query": "test product"
+      },
+      "test_id": "TC-INT-007-5.1",
+      "test_steps": [
+        "Submit multiple product reviews",
+        "Verify review aggregation",
+        "Check search service receives updates",
+        "Validate ranking recalculation",
+        "Test search result ordering",
+        "Confirm rating impact on ranking"
+      ],
+      "test_type": "integration"
+    },
+    {
+      "acceptance_criteria_id": "AC-008-4",
+      "automation_status": "automated",
+      "description": "Integration test for wishlist sale notifications across pricing and notification services",
+      "estimated_execution_time": "5 minutes",
+      "expected_results": [
+        "Price changes trigger notifications",
+        "Wishlist service monitors price updates",
+        "Notification service sends sale alerts",
+        "Customers receive timely notifications",
+        "Price tracking works accurately"
+      ],
+      "name": "Wishlist Sale Notification Integration",
+      "preconditions": "Pricing service, wishlist service, and notification service are running",
+      "priority": "low",
+      "story_id": "STORY-008",
+      "tags": [
+        "integration",
+        "wishlist",
+        "notification"
+      ],
+      "test_data": {
+        "notification_method": "email",
+        "original_price": 99.99,
+        "product_id": "PROD-WISH-001",
+        "sale_price": 79.99,
+        "user_id": "USER-WISH-001"
+      },
+      "test_id": "TC-INT-008-4.1",
+      "test_steps": [
+        "Add product to user wishlist",
+        "Simulate price reduction",
+        "Verify wishlist service detects change",
+        "Check notification trigger",
+        "Validate notification delivery",
+        "Confirm sale price accuracy"
+      ],
+      "test_type": "integration"
+    }
+  ],
+  "test_generation_metadata": {
+    "acceptance_criteria_coverage": "36%",
+    "generated_by": "MCP LLM Agent",
+    "generation_timestamp": "2025-09-03T00:00:00Z",
+    "source_data": "sample_jira_data.json",
+    "story_coverage": "100%",
+    "test_types_generated": [
+      "integration"
+    ],
+    "total_test_cases": 15
+  },
+  "test_type": "integration"
+}

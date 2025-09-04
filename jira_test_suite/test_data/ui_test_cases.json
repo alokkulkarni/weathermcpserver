@@ -1,0 +1,622 @@
+{
+  "test_cases": [
+    {
+      "acceptance_criteria_id": "AC-001-1",
+      "automation_status": "automated",
+      "description": "UI test to verify user registration form validation and user experience",
+      "estimated_execution_time": "5 minutes",
+      "expected_results": [
+        "Registration form displays correctly",
+        "Field validation messages appear appropriately",
+        "Form submission provides clear feedback",
+        "Error states are user-friendly",
+        "Success confirmation is visible"
+      ],
+      "name": "User Registration Form UI Validation",
+      "preconditions": "Selenium WebDriver configured, registration page accessible",
+      "priority": "high",
+      "story_id": "STORY-001",
+      "tags": [
+        "ui",
+        "form",
+        "validation"
+      ],
+      "test_data": {
+        "form_fields": [
+          "email",
+          "password",
+          "confirm_password",
+          "first_name",
+          "last_name"
+        ],
+        "invalid_inputs": {
+          "email": "invalid-email",
+          "password": "123",
+          "confirm_password": "456"
+        },
+        "valid_inputs": {
+          "email": "test@example.com",
+          "password": "SecurePass123!",
+          "confirm_password": "SecurePass123!"
+        }
+      },
+      "test_id": "TC-UI-001-1.1",
+      "test_steps": [
+        "Open registration page",
+        "Verify form elements are visible",
+        "Test field validation with invalid inputs",
+        "Submit form with valid data",
+        "Verify success/error feedback"
+      ],
+      "test_type": "ui"
+    },
+    {
+      "acceptance_criteria_id": "AC-001-2",
+      "automation_status": "automated",
+      "description": "UI test for email verification workflow and user interface",
+      "estimated_execution_time": "4 minutes",
+      "expected_results": [
+        "Email verification message displays clearly",
+        "Verification link functionality works",
+        "User feedback is appropriate",
+        "UI state changes are smooth",
+        "Error handling is user-friendly"
+      ],
+      "name": "Email Verification UI Workflow Test",
+      "preconditions": "Email verification system configured, UI accessible",
+      "priority": "medium",
+      "story_id": "STORY-001",
+      "tags": [
+        "ui",
+        "email",
+        "workflow"
+      ],
+      "test_data": {
+        "test_email": "verify@example.com",
+        "verification_states": [
+          "pending",
+          "verified",
+          "expired"
+        ]
+      },
+      "test_id": "TC-UI-001-2.1",
+      "test_steps": [
+        "Register new user account",
+        "Check email verification prompt",
+        "Navigate to verification page",
+        "Test verification link click",
+        "Verify UI state updates"
+      ],
+      "test_type": "ui"
+    },
+    {
+      "acceptance_criteria_id": "AC-002-1",
+      "automation_status": "automated",
+      "description": "UI test for product catalog display and search interface",
+      "estimated_execution_time": "6 minutes",
+      "expected_results": [
+        "Product catalog loads correctly",
+        "Search interface is intuitive",
+        "Product cards display properly",
+        "Search results update dynamically",
+        "Loading states are appropriate"
+      ],
+      "name": "Product Catalog UI Display Test",
+      "preconditions": "Product catalog populated, UI accessible",
+      "priority": "high",
+      "story_id": "STORY-002",
+      "tags": [
+        "ui",
+        "catalog",
+        "search"
+      ],
+      "test_data": {
+        "search_terms": [
+          "laptop",
+          "phone",
+          "electronics"
+        ],
+        "view_modes": [
+          "grid",
+          "list"
+        ]
+      },
+      "test_id": "TC-UI-002-1.1",
+      "test_steps": [
+        "Navigate to product catalog",
+        "Verify product grid display",
+        "Test search functionality",
+        "Check product card layout",
+        "Validate responsive design"
+      ],
+      "test_type": "ui"
+    },
+    {
+      "acceptance_criteria_id": "AC-002-3",
+      "automation_status": "automated",
+      "description": "UI test for product filtering interface and user experience",
+      "estimated_execution_time": "5 minutes",
+      "expected_results": [
+        "Filter options are clearly displayed",
+        "Filter selection is intuitive",
+        "Results update smoothly",
+        "Filter states are maintained",
+        "Clear filter option works"
+      ],
+      "name": "Product Filter UI Interface Test",
+      "preconditions": "Product filters configured, catalog accessible",
+      "priority": "medium",
+      "story_id": "STORY-002",
+      "tags": [
+        "ui",
+        "filters",
+        "interaction"
+      ],
+      "test_data": {
+        "filter_categories": [
+          "price",
+          "brand",
+          "rating",
+          "category"
+        ],
+        "filter_combinations": [
+          "price_range",
+          "brand_selection",
+          "rating_filter"
+        ]
+      },
+      "test_id": "TC-UI-002-3.1",
+      "test_steps": [
+        "Open product catalog",
+        "Locate filter controls",
+        "Test individual filter selection",
+        "Verify filter combination behavior",
+        "Test clear filters functionality"
+      ],
+      "test_type": "ui"
+    },
+    {
+      "acceptance_criteria_id": "AC-003-1",
+      "automation_status": "automated",
+      "description": "UI test for shopping cart interface and user interactions",
+      "estimated_execution_time": "7 minutes",
+      "expected_results": [
+        "Cart interface is user-friendly",
+        "Add/remove items work smoothly",
+        "Quantity updates are intuitive",
+        "Cart total calculates correctly",
+        "Visual feedback is appropriate"
+      ],
+      "name": "Shopping Cart UI Interaction Test",
+      "preconditions": "Shopping cart system configured, products available",
+      "priority": "high",
+      "story_id": "STORY-003",
+      "tags": [
+        "ui",
+        "cart",
+        "interaction"
+      ],
+      "test_data": {
+        "cart_actions": [
+          "add_item",
+          "remove_item",
+          "update_quantity"
+        ],
+        "test_products": [
+          "PROD-001",
+          "PROD-002"
+        ]
+      },
+      "test_id": "TC-UI-003-1.1",
+      "test_steps": [
+        "Add products to cart",
+        "Open cart interface",
+        "Test quantity modification",
+        "Verify total calculation display",
+        "Test item removal functionality"
+      ],
+      "test_type": "ui"
+    },
+    {
+      "acceptance_criteria_id": "AC-004-1",
+      "automation_status": "automated",
+      "description": "UI test for checkout process interface and user experience",
+      "estimated_execution_time": "8 minutes",
+      "expected_results": [
+        "Checkout steps are clearly indicated",
+        "Form fields are properly labeled",
+        "Progress indicator works correctly",
+        "Validation messages are helpful",
+        "Confirmation page displays properly"
+      ],
+      "name": "Checkout Process UI Flow Test",
+      "preconditions": "Checkout system configured, cart with items",
+      "priority": "critical",
+      "story_id": "STORY-004",
+      "tags": [
+        "ui",
+        "checkout",
+        "critical"
+      ],
+      "test_data": {
+        "checkout_steps": [
+          "cart_review",
+          "shipping_info",
+          "payment_info",
+          "confirmation"
+        ],
+        "form_validation": [
+          "required_fields",
+          "format_validation"
+        ]
+      },
+      "test_id": "TC-UI-004-1.1",
+      "test_steps": [
+        "Initiate checkout process",
+        "Navigate through checkout steps",
+        "Test form field validation",
+        "Verify progress indicator",
+        "Complete checkout flow"
+      ],
+      "test_type": "ui"
+    },
+    {
+      "acceptance_criteria_id": "AC-004-2",
+      "automation_status": "automated",
+      "description": "UI test for payment method selection interface",
+      "estimated_execution_time": "5 minutes",
+      "expected_results": [
+        "Payment options are clearly displayed",
+        "Selection interface is intuitive",
+        "Payment forms load correctly",
+        "Validation feedback is clear",
+        "Security indicators are visible"
+      ],
+      "name": "Payment Method UI Selection Test",
+      "preconditions": "Payment methods configured, checkout accessible",
+      "priority": "critical",
+      "story_id": "STORY-004",
+      "tags": [
+        "ui",
+        "payment",
+        "security"
+      ],
+      "test_data": {
+        "payment_methods": [
+          "credit_card",
+          "paypal",
+          "apple_pay"
+        ],
+        "required_fields": [
+          "card_number",
+          "expiry",
+          "cvv"
+        ]
+      },
+      "test_id": "TC-UI-004-2.1",
+      "test_steps": [
+        "Access payment selection",
+        "Verify payment method options",
+        "Test payment form display",
+        "Check field validation",
+        "Verify security indicators"
+      ],
+      "test_type": "ui"
+    },
+    {
+      "acceptance_criteria_id": "AC-005-1",
+      "automation_status": "automated",
+      "description": "UI test for order tracking interface and information display",
+      "estimated_execution_time": "4 minutes",
+      "expected_results": [
+        "Order tracking page loads correctly",
+        "Order details are clearly displayed",
+        "Status updates are visible",
+        "Tracking information is accessible",
+        "User interface is intuitive"
+      ],
+      "name": "Order Tracking UI Display Test",
+      "preconditions": "Order tracking system configured, test orders available",
+      "priority": "medium",
+      "story_id": "STORY-005",
+      "tags": [
+        "ui",
+        "tracking",
+        "orders"
+      ],
+      "test_data": {
+        "order_statuses": [
+          "processing",
+          "shipped",
+          "delivered"
+        ],
+        "tracking_elements": [
+          "order_number",
+          "status",
+          "timeline"
+        ]
+      },
+      "test_id": "TC-UI-005-1.1",
+      "test_steps": [
+        "Access order tracking page",
+        "Verify order information display",
+        "Check status indicator visibility",
+        "Test tracking details expansion",
+        "Validate timeline presentation"
+      ],
+      "test_type": "ui"
+    },
+    {
+      "acceptance_criteria_id": "AC-006-1",
+      "automation_status": "automated",
+      "description": "UI test for user behavior analytics dashboard and privacy controls",
+      "estimated_execution_time": "5 minutes",
+      "expected_results": [
+        "Analytics dashboard displays properly",
+        "Privacy controls are accessible",
+        "Data visualization is clear",
+        "User preferences are manageable",
+        "Privacy settings are intuitive"
+      ],
+      "name": "User Analytics UI Dashboard Test",
+      "preconditions": "Analytics dashboard configured, user preferences accessible",
+      "priority": "low",
+      "story_id": "STORY-006",
+      "tags": [
+        "ui",
+        "analytics",
+        "privacy"
+      ],
+      "test_data": {
+        "dashboard_sections": [
+          "behavior_summary",
+          "privacy_settings",
+          "data_controls"
+        ],
+        "privacy_options": [
+          "opt_out",
+          "data_retention",
+          "sharing_preferences"
+        ]
+      },
+      "test_id": "TC-UI-006-1.1",
+      "test_steps": [
+        "Access analytics dashboard",
+        "Verify data visualization",
+        "Test privacy control access",
+        "Check preference settings",
+        "Validate opt-out functionality"
+      ],
+      "test_type": "ui"
+    },
+    {
+      "acceptance_criteria_id": "AC-007-1",
+      "automation_status": "automated",
+      "description": "UI test for product review submission interface",
+      "estimated_execution_time": "5 minutes",
+      "expected_results": [
+        "Review form is user-friendly",
+        "Rating interface is intuitive",
+        "Text input works properly",
+        "Submission feedback is clear",
+        "Review display is formatted correctly"
+      ],
+      "name": "Product Review UI Submission Test",
+      "preconditions": "Review system configured, product pages accessible",
+      "priority": "medium",
+      "story_id": "STORY-007",
+      "tags": [
+        "ui",
+        "reviews",
+        "forms"
+      ],
+      "test_data": {
+        "rating_scale": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review_fields": [
+          "rating",
+          "title",
+          "comment"
+        ],
+        "test_review": {
+          "rating": 4,
+          "title": "Great product",
+          "comment": "Really enjoyed using this product."
+        }
+      },
+      "test_id": "TC-UI-007-1.1",
+      "test_steps": [
+        "Navigate to product page",
+        "Access review submission form",
+        "Test rating selection interface",
+        "Fill review text fields",
+        "Submit review and verify feedback"
+      ],
+      "test_type": "ui"
+    },
+    {
+      "acceptance_criteria_id": "AC-007-2",
+      "automation_status": "automated",
+      "description": "UI test for product review display and moderation interface",
+      "estimated_execution_time": "4 minutes",
+      "expected_results": [
+        "Reviews display in readable format",
+        "Rating summary is visible",
+        "Moderation controls work (if applicable)",
+        "Review sorting functions properly",
+        "User interface is clean and organized"
+      ],
+      "name": "Product Review UI Display Test",
+      "preconditions": "Review system with existing reviews, product pages accessible",
+      "priority": "low",
+      "story_id": "STORY-007",
+      "tags": [
+        "ui",
+        "reviews",
+        "display"
+      ],
+      "test_data": {
+        "review_count": 5,
+        "sorting_options": [
+          "newest",
+          "oldest",
+          "highest_rated",
+          "lowest_rated"
+        ]
+      },
+      "test_id": "TC-UI-007-2.1",
+      "test_steps": [
+        "Navigate to product with reviews",
+        "Verify review display layout",
+        "Test review sorting options",
+        "Check rating summary display",
+        "Validate review pagination"
+      ],
+      "test_type": "ui"
+    },
+    {
+      "acceptance_criteria_id": "AC-008-1",
+      "automation_status": "automated",
+      "description": "UI test for wishlist interface and user interactions",
+      "estimated_execution_time": "5 minutes",
+      "expected_results": [
+        "Wishlist interface is accessible",
+        "Add/remove items are intuitive",
+        "Wishlist items display properly",
+        "Sharing controls are visible",
+        "User feedback is appropriate"
+      ],
+      "name": "Wishlist UI Interface Test",
+      "preconditions": "Wishlist feature configured, user account accessible",
+      "priority": "low",
+      "story_id": "STORY-008",
+      "tags": [
+        "ui",
+        "wishlist",
+        "interaction"
+      ],
+      "test_data": {
+        "wishlist_actions": [
+          "add_item",
+          "remove_item",
+          "view_list",
+          "share_list"
+        ],
+        "test_products": [
+          "PROD-001",
+          "PROD-002"
+        ]
+      },
+      "test_id": "TC-UI-008-1.1",
+      "test_steps": [
+        "Access wishlist page",
+        "Test adding items to wishlist",
+        "Verify wishlist item display",
+        "Test item removal functionality",
+        "Check sharing options visibility"
+      ],
+      "test_type": "ui"
+    },
+    {
+      "acceptance_criteria_id": "AC-002-2",
+      "automation_status": "automated",
+      "description": "UI test for responsive design across different screen sizes",
+      "estimated_execution_time": "8 minutes",
+      "expected_results": [
+        "Layout adapts to different screen sizes",
+        "Navigation remains accessible",
+        "Content is readable on mobile",
+        "Touch interactions work properly",
+        "Performance is acceptable on mobile"
+      ],
+      "name": "Responsive Design UI Test",
+      "preconditions": "Application accessible, multiple screen size testing capability",
+      "priority": "high",
+      "story_id": "STORY-002",
+      "tags": [
+        "ui",
+        "responsive",
+        "mobile"
+      ],
+      "test_data": {
+        "screen_sizes": [
+          "desktop",
+          "tablet",
+          "mobile"
+        ],
+        "viewport_widths": [
+          1920,
+          1024,
+          768,
+          375
+        ]
+      },
+      "test_id": "TC-UI-002-2.1",
+      "test_steps": [
+        "Test desktop layout",
+        "Switch to tablet viewport",
+        "Test mobile responsive layout",
+        "Verify navigation functionality",
+        "Check content readability"
+      ],
+      "test_type": "ui"
+    },
+    {
+      "acceptance_criteria_id": "AC-003-3",
+      "automation_status": "automated",
+      "description": "UI test for accessibility compliance and screen reader compatibility",
+      "estimated_execution_time": "6 minutes",
+      "expected_results": [
+        "ARIA labels are properly implemented",
+        "Keyboard navigation works",
+        "Color contrast meets standards",
+        "Screen reader compatibility",
+        "Focus indicators are visible"
+      ],
+      "name": "Accessibility Compliance UI Test",
+      "preconditions": "Accessibility testing tools configured, application accessible",
+      "priority": "medium",
+      "story_id": "STORY-003",
+      "tags": [
+        "ui",
+        "accessibility",
+        "compliance"
+      ],
+      "test_data": {
+        "accessibility_checks": [
+          "aria_labels",
+          "keyboard_navigation",
+          "color_contrast",
+          "focus_indicators"
+        ],
+        "wcag_level": "AA"
+      },
+      "test_id": "TC-UI-003-3.1",
+      "test_steps": [
+        "Run accessibility audit",
+        "Test keyboard navigation",
+        "Check ARIA label implementation",
+        "Verify color contrast ratios",
+        "Test screen reader compatibility"
+      ],
+      "test_type": "ui"
+    }
+  ],
+  "test_generation_metadata": {
+    "acceptance_criteria_coverage": "36%",
+    "generated_by": "MCP LLM Agent",
+    "generation_timestamp": "2025-09-03T00:00:00Z",
+    "source_data": "sample_jira_data.json",
+    "story_coverage": "100%",
+    "test_types_generated": [
+      "ui"
+    ],
+    "total_test_cases": 14
+  },
+  "test_type": "ui"
+}

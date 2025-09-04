@@ -1,0 +1,531 @@
+{
+  "test_cases": [
+    {
+      "acceptance_criteria_id": "AC-001-1",
+      "automation_status": "automated",
+      "description": "BDD scenario for user registration workflow from business perspective",
+      "estimated_execution_time": "3 minutes",
+      "expected_results": [
+        "User registration completes successfully",
+        "User receives confirmation",
+        "User account is created",
+        "User can proceed to login",
+        "Business process is fulfilled"
+      ],
+      "name": "User Registration Complete Journey",
+      "preconditions": "Registration system available, business validation active",
+      "priority": "high",
+      "story_id": "STORY-001",
+      "tags": [
+        "bdd",
+        "registration",
+        "business"
+      ],
+      "test_data": {
+        "given_context": "A new user wants to register",
+        "then_outcome": "User has a registered account",
+        "when_action": "User completes registration form"
+      },
+      "test_id": "TC-BDD-001-1.1",
+      "test_steps": [
+        "Given a new user wants to create an account",
+        "When the user fills out the registration form with valid information",
+        "And the user submits the registration form",
+        "Then the user should receive a success confirmation",
+        "And the user account should be created in the system"
+      ],
+      "test_type": "bdd"
+    },
+    {
+      "acceptance_criteria_id": "AC-001-2",
+      "automation_status": "automated",
+      "description": "BDD scenario for email verification process from user perspective",
+      "estimated_execution_time": "4 minutes",
+      "expected_results": [
+        "Email verification link is sent",
+        "User receives verification email",
+        "User completes verification",
+        "Account status is verified",
+        "User can access full features"
+      ],
+      "name": "Email Verification User Journey",
+      "preconditions": "Email system configured, user registration completed",
+      "priority": "medium",
+      "story_id": "STORY-001",
+      "tags": [
+        "bdd",
+        "email",
+        "verification"
+      ],
+      "test_data": {
+        "given_context": "User has registered but not verified email",
+        "then_outcome": "User has verified email and full access",
+        "when_action": "User clicks verification link in email"
+      },
+      "test_id": "TC-BDD-001-2.1",
+      "test_steps": [
+        "Given a user has registered but not verified their email",
+        "When the user checks their email inbox",
+        "And the user clicks on the verification link",
+        "Then the user's email should be verified",
+        "And the user should have full access to the platform"
+      ],
+      "test_type": "bdd"
+    },
+    {
+      "acceptance_criteria_id": "AC-002-1",
+      "automation_status": "automated",
+      "description": "BDD scenario for product discovery journey",
+      "estimated_execution_time": "5 minutes",
+      "expected_results": [
+        "User can browse product catalog",
+        "Search functionality works intuitively",
+        "Products are displayed clearly",
+        "User finds desired products",
+        "Shopping experience is positive"
+      ],
+      "name": "Product Discovery and Search Journey",
+      "preconditions": "Product catalog populated, search functionality active",
+      "priority": "high",
+      "story_id": "STORY-002",
+      "tags": [
+        "bdd",
+        "product",
+        "search"
+      ],
+      "test_data": {
+        "given_context": "User wants to find specific products",
+        "then_outcome": "User finds and views desired products",
+        "when_action": "User searches and browses catalog"
+      },
+      "test_id": "TC-BDD-002-1.1",
+      "test_steps": [
+        "Given a user wants to find electronics products",
+        "When the user searches for 'laptop' in the search bar",
+        "And the user browses through the search results",
+        "Then the user should see relevant laptop products",
+        "And the user should be able to view product details"
+      ],
+      "test_type": "bdd"
+    },
+    {
+      "acceptance_criteria_id": "AC-002-3",
+      "automation_status": "automated",
+      "description": "BDD scenario for product filtering and refinement",
+      "estimated_execution_time": "4 minutes",
+      "expected_results": [
+        "User can apply multiple filters",
+        "Filter results update dynamically",
+        "User finds exactly what they want",
+        "Filtering is intuitive",
+        "User has control over search refinement"
+      ],
+      "name": "Product Filtering and Refinement Journey",
+      "preconditions": "Product catalog with filter options available",
+      "priority": "medium",
+      "story_id": "STORY-002",
+      "tags": [
+        "bdd",
+        "filtering",
+        "refinement"
+      ],
+      "test_data": {
+        "given_context": "User wants to narrow down product choices",
+        "then_outcome": "User sees refined product list",
+        "when_action": "User applies various filters"
+      },
+      "test_id": "TC-BDD-002-3.1",
+      "test_steps": [
+        "Given a user is viewing a large list of products",
+        "When the user applies price range filter between $500-$1000",
+        "And the user selects 'Gaming' category filter",
+        "And the user chooses '4+ stars' rating filter",
+        "Then the user should see only gaming laptops between $500-$1000 with 4+ stars"
+      ],
+      "test_type": "bdd"
+    },
+    {
+      "acceptance_criteria_id": "AC-003-1",
+      "automation_status": "automated",
+      "description": "BDD scenario for shopping cart management experience",
+      "estimated_execution_time": "6 minutes",
+      "expected_results": [
+        "User can add items to cart",
+        "Cart maintains state correctly",
+        "User can modify cart contents",
+        "Cart calculations are accurate",
+        "Shopping experience is seamless"
+      ],
+      "name": "Shopping Cart Management Journey",
+      "preconditions": "Product catalog available, cart functionality active",
+      "priority": "high",
+      "story_id": "STORY-003",
+      "tags": [
+        "bdd",
+        "cart",
+        "shopping"
+      ],
+      "test_data": {
+        "given_context": "User wants to collect items for purchase",
+        "then_outcome": "User has organized cart ready for checkout",
+        "when_action": "User adds and manages cart items"
+      },
+      "test_id": "TC-BDD-003-1.1",
+      "test_steps": [
+        "Given a user has found products they want to buy",
+        "When the user adds a laptop to their shopping cart",
+        "And the user adds a mouse to their shopping cart",
+        "And the user increases the quantity of mice to 2",
+        "Then the user should see both items in their cart",
+        "And the cart total should reflect the correct prices and quantities"
+      ],
+      "test_type": "bdd"
+    },
+    {
+      "acceptance_criteria_id": "AC-004-1",
+      "automation_status": "automated",
+      "description": "BDD scenario for complete checkout and order process",
+      "estimated_execution_time": "8 minutes",
+      "expected_results": [
+        "User completes checkout smoothly",
+        "Payment is processed successfully",
+        "Order confirmation is provided",
+        "User receives order details",
+        "End-to-end purchase is successful"
+      ],
+      "name": "Complete Checkout and Purchase Journey",
+      "preconditions": "Cart with items, payment system configured",
+      "priority": "critical",
+      "story_id": "STORY-004",
+      "tags": [
+        "bdd",
+        "checkout",
+        "critical"
+      ],
+      "test_data": {
+        "given_context": "User has items in cart and wants to purchase",
+        "then_outcome": "User has completed purchase and received confirmation",
+        "when_action": "User proceeds through checkout process"
+      },
+      "test_id": "TC-BDD-004-1.1",
+      "test_steps": [
+        "Given a user has items in their shopping cart",
+        "When the user proceeds to checkout",
+        "And the user enters their shipping information",
+        "And the user selects a payment method",
+        "And the user confirms their order",
+        "Then the user should receive an order confirmation",
+        "And the user should get an order number for tracking"
+      ],
+      "test_type": "bdd"
+    },
+    {
+      "acceptance_criteria_id": "AC-004-2",
+      "automation_status": "automated",
+      "description": "BDD scenario for payment method selection and processing",
+      "estimated_execution_time": "5 minutes",
+      "expected_results": [
+        "User can choose payment method",
+        "Payment processing is secure",
+        "User receives payment confirmation",
+        "Transaction is recorded",
+        "User feels confident in payment security"
+      ],
+      "name": "Payment Method Selection and Processing Journey",
+      "preconditions": "Multiple payment methods available, checkout process initiated",
+      "priority": "critical",
+      "story_id": "STORY-004",
+      "tags": [
+        "bdd",
+        "payment",
+        "security"
+      ],
+      "test_data": {
+        "given_context": "User needs to pay for their order",
+        "then_outcome": "Payment is processed securely and confirmed",
+        "when_action": "User selects and completes payment"
+      },
+      "test_id": "TC-BDD-004-2.1",
+      "test_steps": [
+        "Given a user is at the payment step of checkout",
+        "When the user selects credit card as payment method",
+        "And the user enters valid credit card information",
+        "And the user submits the payment",
+        "Then the payment should be processed successfully",
+        "And the user should receive payment confirmation"
+      ],
+      "test_type": "bdd"
+    },
+    {
+      "acceptance_criteria_id": "AC-005-1",
+      "automation_status": "automated",
+      "description": "BDD scenario for order tracking and status updates",
+      "estimated_execution_time": "4 minutes",
+      "expected_results": [
+        "User can track order status",
+        "Status updates are clear",
+        "User knows where their order is",
+        "Tracking information is accurate",
+        "User feels informed about delivery"
+      ],
+      "name": "Order Tracking and Status Journey",
+      "preconditions": "Order placed, tracking system active",
+      "priority": "medium",
+      "story_id": "STORY-005",
+      "tags": [
+        "bdd",
+        "tracking",
+        "status"
+      ],
+      "test_data": {
+        "given_context": "User has placed an order and wants to track it",
+        "then_outcome": "User knows order status and delivery timeline",
+        "when_action": "User checks order tracking"
+      },
+      "test_id": "TC-BDD-005-1.1",
+      "test_steps": [
+        "Given a user has placed an order successfully",
+        "When the user visits the order tracking page",
+        "And the user enters their order number",
+        "Then the user should see the current order status",
+        "And the user should see estimated delivery information"
+      ],
+      "test_type": "bdd"
+    },
+    {
+      "acceptance_criteria_id": "AC-006-1",
+      "automation_status": "automated",
+      "description": "BDD scenario for user analytics and privacy control",
+      "estimated_execution_time": "3 minutes",
+      "expected_results": [
+        "User can control privacy settings",
+        "Analytics respect user preferences",
+        "User understands data collection",
+        "Privacy controls work effectively",
+        "User feels in control of their data"
+      ],
+      "name": "User Privacy and Analytics Control Journey",
+      "preconditions": "Analytics system active, privacy controls available",
+      "priority": "low",
+      "story_id": "STORY-006",
+      "tags": [
+        "bdd",
+        "privacy",
+        "analytics"
+      ],
+      "test_data": {
+        "given_context": "User wants to control their data privacy",
+        "then_outcome": "User has configured privacy settings to their preference",
+        "when_action": "User accesses and modifies privacy settings"
+      },
+      "test_id": "TC-BDD-006-1.1",
+      "test_steps": [
+        "Given a user is concerned about their privacy",
+        "When the user accesses their privacy settings",
+        "And the user opts out of data collection",
+        "And the user saves their preferences",
+        "Then their data should not be collected for analytics",
+        "And the user should receive confirmation of their privacy choices"
+      ],
+      "test_type": "bdd"
+    },
+    {
+      "acceptance_criteria_id": "AC-007-1",
+      "automation_status": "automated",
+      "description": "BDD scenario for product review and feedback experience",
+      "estimated_execution_time": "5 minutes",
+      "expected_results": [
+        "User can leave product reviews",
+        "Review submission is straightforward",
+        "Reviews are visible to other users",
+        "User feels heard and valued",
+        "Community feedback system works"
+      ],
+      "name": "Product Review and Feedback Journey",
+      "preconditions": "Product purchased, review system active",
+      "priority": "medium",
+      "story_id": "STORY-007",
+      "tags": [
+        "bdd",
+        "reviews",
+        "feedback"
+      ],
+      "test_data": {
+        "given_context": "User has purchased and used a product",
+        "then_outcome": "User has shared their experience through review",
+        "when_action": "User writes and submits product review"
+      },
+      "test_id": "TC-BDD-007-1.1",
+      "test_steps": [
+        "Given a user has purchased and received a product",
+        "When the user wants to share their experience",
+        "And the user navigates to the product review section",
+        "And the user writes a review with rating and comments",
+        "And the user submits their review",
+        "Then the review should be published on the product page",
+        "And other users should be able to see the review"
+      ],
+      "test_type": "bdd"
+    },
+    {
+      "acceptance_criteria_id": "AC-008-1",
+      "automation_status": "automated",
+      "description": "BDD scenario for wishlist management and sharing",
+      "estimated_execution_time": "4 minutes",
+      "expected_results": [
+        "User can create and manage wishlists",
+        "Wishlist helps with future shopping",
+        "User can share wishlists with others",
+        "Wishlist enhances user experience",
+        "Social shopping features work"
+      ],
+      "name": "Wishlist Creation and Sharing Journey",
+      "preconditions": "User account active, wishlist functionality available",
+      "priority": "low",
+      "story_id": "STORY-008",
+      "tags": [
+        "bdd",
+        "wishlist",
+        "sharing"
+      ],
+      "test_data": {
+        "given_context": "User wants to save products for future purchase",
+        "then_outcome": "User has organized wishlist for future shopping",
+        "when_action": "User creates and manages wishlist"
+      },
+      "test_id": "TC-BDD-008-1.1",
+      "test_steps": [
+        "Given a user finds products they might want to buy later",
+        "When the user adds products to their wishlist",
+        "And the user organizes their wishlist",
+        "And the user decides to share their wishlist with family",
+        "Then the family members should be able to view the wishlist",
+        "And the user should be able to purchase items from the wishlist later"
+      ],
+      "test_type": "bdd"
+    },
+    {
+      "acceptance_criteria_id": "AC-001-3",
+      "automation_status": "automated",
+      "description": "BDD scenario for secure login and authentication experience",
+      "estimated_execution_time": "3 minutes",
+      "expected_results": [
+        "User can log in securely",
+        "Authentication is smooth",
+        "User feels secure",
+        "Access is properly controlled",
+        "User experience is positive"
+      ],
+      "name": "Secure User Login Journey",
+      "preconditions": "User account exists and is verified",
+      "priority": "high",
+      "story_id": "STORY-001",
+      "tags": [
+        "bdd",
+        "login",
+        "security"
+      ],
+      "test_data": {
+        "given_context": "User wants to access their account",
+        "then_outcome": "User is logged in securely",
+        "when_action": "User provides credentials and logs in"
+      },
+      "test_id": "TC-BDD-001-3.1",
+      "test_steps": [
+        "Given a user has a verified account",
+        "When the user navigates to the login page",
+        "And the user enters their correct email and password",
+        "And the user clicks the login button",
+        "Then the user should be logged into their account",
+        "And the user should see their personalized dashboard"
+      ],
+      "test_type": "bdd"
+    },
+    {
+      "acceptance_criteria_id": "AC-003-2",
+      "automation_status": "automated",
+      "description": "BDD scenario for cross-device cart synchronization",
+      "estimated_execution_time": "6 minutes",
+      "expected_results": [
+        "Cart syncs across devices",
+        "User has seamless experience",
+        "Shopping continues smoothly",
+        "User doesn't lose progress",
+        "Multi-device shopping works"
+      ],
+      "name": "Cross-Device Shopping Cart Synchronization Journey",
+      "preconditions": "User account logged in on multiple devices",
+      "priority": "medium",
+      "story_id": "STORY-003",
+      "tags": [
+        "bdd",
+        "sync",
+        "cross-device"
+      ],
+      "test_data": {
+        "given_context": "User shops on multiple devices",
+        "then_outcome": "Cart is synchronized across all devices",
+        "when_action": "User switches between devices while shopping"
+      },
+      "test_id": "TC-BDD-003-2.1",
+      "test_steps": [
+        "Given a user is logged in on both mobile and desktop",
+        "When the user adds items to cart on mobile",
+        "And the user switches to desktop",
+        "And the user opens their shopping cart",
+        "Then the user should see the same items in their cart",
+        "And the user should be able to continue shopping on desktop"
+      ],
+      "test_type": "bdd"
+    },
+    {
+      "acceptance_criteria_id": "AC-005-2",
+      "automation_status": "automated",
+      "description": "BDD scenario for order history and reordering experience",
+      "estimated_execution_time": "5 minutes",
+      "expected_results": [
+        "User can view order history",
+        "Reordering is simple",
+        "User finds past purchases easily",
+        "Repeat shopping is convenient",
+        "Customer loyalty is enhanced"
+      ],
+      "name": "Order History and Reordering Journey",
+      "preconditions": "User has previous orders, order history accessible",
+      "priority": "low",
+      "story_id": "STORY-005",
+      "tags": [
+        "bdd",
+        "history",
+        "reorder"
+      ],
+      "test_data": {
+        "given_context": "User wants to reorder previously purchased items",
+        "then_outcome": "User successfully reorders items from history",
+        "when_action": "User accesses order history and reorders"
+      },
+      "test_id": "TC-BDD-005-2.1",
+      "test_steps": [
+        "Given a user has made previous purchases",
+        "When the user views their order history",
+        "And the user finds an order they want to repeat",
+        "And the user clicks 'reorder' on that order",
+        "Then the items should be added to their current cart",
+        "And the user should be able to proceed to checkout"
+      ],
+      "test_type": "bdd"
+    }
+  ],
+  "test_generation_metadata": {
+    "acceptance_criteria_coverage": "36%",
+    "generated_by": "MCP LLM Agent",
+    "generation_timestamp": "2025-09-03T00:00:00Z",
+    "source_data": "sample_jira_data.json",
+    "story_coverage": "100%",
+    "test_types_generated": [
+      "bdd"
+    ],
+    "total_test_cases": 14
+  },
+  "test_type": "bdd"
+}

@@ -1,0 +1,478 @@
+{
+  "epics": [
+    {
+      "id": "EPIC-001",
+      "key": "ECOM-EPIC-1",
+      "summary": "E-commerce Platform Foundation",
+      "description": "Core infrastructure and foundational features for the e-commerce platform including user management, product catalog, and basic shopping functionality.",
+      "status": "In Progress",
+      "assignee": "tech.lead@company.com",
+      "priority": "critical",
+      "labels": ["foundation", "mvp", "core"],
+      "components": ["backend", "frontend", "database"],
+      "fix_versions": ["v1.0.0"],
+      "stories": ["STORY-001", "STORY-002", "STORY-003", "STORY-004", "STORY-005"],
+      "created": "2024-01-15T09:00:00Z",
+      "updated": "2024-02-01T14:30:00Z",
+      "target_start": "2024-01-15T00:00:00Z",
+      "target_end": "2024-04-30T23:59:59Z"
+    },
+    {
+      "id": "EPIC-002",
+      "key": "ECOM-EPIC-2",
+      "summary": "Advanced Shopping Features",
+      "description": "Enhanced shopping experience including recommendations, reviews, wishlist, and advanced search capabilities.",
+      "status": "To Do",
+      "assignee": "product.owner@company.com",
+      "priority": "high",
+      "labels": ["enhancement", "ux", "advanced"],
+      "components": ["frontend", "recommendation-engine", "search"],
+      "fix_versions": ["v2.0.0"],
+      "stories": ["STORY-006", "STORY-007", "STORY-008"],
+      "created": "2024-02-01T10:00:00Z",
+      "updated": "2024-02-01T10:00:00Z",
+      "target_start": "2024-05-01T00:00:00Z",
+      "target_end": "2024-08-31T23:59:59Z"
+    }
+  ],
+  "stories": [
+    {
+      "id": "STORY-001",
+      "key": "ECOM-101",
+      "summary": "User Registration and Authentication",
+      "description": "As a new customer, I want to create an account and login securely so that I can make purchases and track my orders.",
+      "story_points": 8,
+      "priority": "critical",
+      "status": "In Progress",
+      "assignee": "dev.backend@company.com",
+      "epic_id": "EPIC-001",
+      "acceptance_criteria": [
+        {
+          "id": "AC-001-1",
+          "description": "User can register with email, password, and basic information",
+          "priority": "critical",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-001-2",
+          "description": "Email verification is required before account activation",
+          "priority": "high",
+          "test_type": "integration"
+        },
+        {
+          "id": "AC-001-3",
+          "description": "Password must meet security requirements (8+ chars, special chars, etc.)",
+          "priority": "high",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-001-4",
+          "description": "Login attempts are rate-limited to prevent brute force attacks",
+          "priority": "high",
+          "test_type": "security"
+        },
+        {
+          "id": "AC-001-5",
+          "description": "Users can reset their password via email",
+          "priority": "medium",
+          "test_type": "functional"
+        }
+      ],
+      "labels": ["authentication", "security", "mvp"],
+      "components": ["user-service", "auth-service", "email-service"],
+      "fix_versions": ["v1.0.0"],
+      "dependencies": [],
+      "created": "2024-01-16T09:00:00Z",
+      "updated": "2024-01-25T15:30:00Z",
+      "sprint_id": "SPRINT-001",
+      "issue_type": "Story"
+    },
+    {
+      "id": "STORY-002",
+      "key": "ECOM-102",
+      "summary": "Product Catalog Management",
+      "description": "As an administrator, I want to manage the product catalog so that customers can browse and purchase products.",
+      "story_points": 13,
+      "priority": "high",
+      "status": "To Do",
+      "assignee": "dev.fullstack@company.com",
+      "epic_id": "EPIC-001",
+      "acceptance_criteria": [
+        {
+          "id": "AC-002-1",
+          "description": "Admin can add new products with name, description, price, and images",
+          "priority": "high",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-002-2",
+          "description": "Products can be organized into categories and subcategories",
+          "priority": "high",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-002-3",
+          "description": "Product inventory levels are tracked and updated",
+          "priority": "high",
+          "test_type": "integration"
+        },
+        {
+          "id": "AC-002-4",
+          "description": "Products can be marked as active/inactive for sale",
+          "priority": "medium",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-002-5",
+          "description": "Product search functionality works correctly",
+          "priority": "high",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-002-6",
+          "description": "Image upload and storage works reliably",
+          "priority": "medium",
+          "test_type": "integration"
+        }
+      ],
+      "labels": ["catalog", "admin", "mvp"],
+      "components": ["product-service", "image-service", "search-service"],
+      "fix_versions": ["v1.0.0"],
+      "dependencies": [],
+      "created": "2024-01-16T10:00:00Z",
+      "updated": "2024-01-20T11:15:00Z",
+      "sprint_id": "SPRINT-002",
+      "issue_type": "Story"
+    },
+    {
+      "id": "STORY-003",
+      "key": "ECOM-103",
+      "summary": "Shopping Cart Functionality",
+      "description": "As a customer, I want to add items to my cart and manage quantities so that I can prepare my order before checkout.",
+      "story_points": 5,
+      "priority": "high",
+      "status": "To Do",
+      "assignee": "dev.frontend@company.com",
+      "epic_id": "EPIC-001",
+      "acceptance_criteria": [
+        {
+          "id": "AC-003-1",
+          "description": "Customers can add products to their cart with desired quantities",
+          "priority": "high",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-003-2",
+          "description": "Cart contents persist across browser sessions for logged-in users",
+          "priority": "high",
+          "test_type": "integration"
+        },
+        {
+          "id": "AC-003-3",
+          "description": "Customers can update quantities or remove items from cart",
+          "priority": "high",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-003-4",
+          "description": "Cart displays real-time pricing including taxes and shipping estimates",
+          "priority": "medium",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-003-5",
+          "description": "Out-of-stock items are handled appropriately in cart",
+          "priority": "medium",
+          "test_type": "functional"
+        }
+      ],
+      "labels": ["cart", "frontend", "mvp"],
+      "components": ["cart-service", "frontend-ui", "pricing-service"],
+      "fix_versions": ["v1.0.0"],
+      "dependencies": ["STORY-001", "STORY-002"],
+      "created": "2024-01-17T09:00:00Z",
+      "updated": "2024-01-22T16:45:00Z",
+      "sprint_id": "SPRINT-002",
+      "issue_type": "Story"
+    },
+    {
+      "id": "STORY-004",
+      "key": "ECOM-104",
+      "summary": "Checkout and Payment Processing",
+      "description": "As a customer, I want to complete my purchase securely with multiple payment options so that I can buy the products in my cart.",
+      "story_points": 13,
+      "priority": "critical",
+      "status": "To Do",
+      "assignee": "dev.payments@company.com",
+      "epic_id": "EPIC-001",
+      "acceptance_criteria": [
+        {
+          "id": "AC-004-1",
+          "description": "Customers can enter shipping information during checkout",
+          "priority": "high",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-004-2",
+          "description": "Multiple payment methods are supported (credit card, PayPal, etc.)",
+          "priority": "critical",
+          "test_type": "integration"
+        },
+        {
+          "id": "AC-004-3",
+          "description": "Payment processing is secure and PCI compliant",
+          "priority": "critical",
+          "test_type": "security"
+        },
+        {
+          "id": "AC-004-4",
+          "description": "Order confirmation is sent via email after successful payment",
+          "priority": "high",
+          "test_type": "integration"
+        },
+        {
+          "id": "AC-004-5",
+          "description": "Failed payments are handled gracefully with clear error messages",
+          "priority": "high",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-004-6",
+          "description": "Order data is stored for tracking and customer service",
+          "priority": "high",
+          "test_type": "integration"
+        }
+      ],
+      "labels": ["checkout", "payment", "security", "mvp"],
+      "components": ["payment-service", "order-service", "email-service"],
+      "fix_versions": ["v1.0.0"],
+      "dependencies": ["STORY-001", "STORY-003"],
+      "created": "2024-01-18T09:00:00Z",
+      "updated": "2024-01-24T12:20:00Z",
+      "sprint_id": "SPRINT-003",
+      "issue_type": "Story"
+    },
+    {
+      "id": "STORY-005",
+      "key": "ECOM-105",
+      "summary": "Order Management and Tracking",
+      "description": "As a customer, I want to view my order history and track current orders so that I know the status of my purchases.",
+      "story_points": 8,
+      "priority": "medium",
+      "status": "To Do",
+      "assignee": "dev.backend@company.com",
+      "epic_id": "EPIC-001",
+      "acceptance_criteria": [
+        {
+          "id": "AC-005-1",
+          "description": "Customers can view their complete order history",
+          "priority": "medium",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-005-2",
+          "description": "Real-time order status updates are displayed",
+          "priority": "high",
+          "test_type": "integration"
+        },
+        {
+          "id": "AC-005-3",
+          "description": "Tracking numbers and shipping info are provided when available",
+          "priority": "medium",
+          "test_type": "integration"
+        },
+        {
+          "id": "AC-005-4",
+          "description": "Customers receive email notifications for order status changes",
+          "priority": "medium",
+          "test_type": "integration"
+        },
+        {
+          "id": "AC-005-5",
+          "description": "Order details can be downloaded as invoice/receipt",
+          "priority": "low",
+          "test_type": "functional"
+        }
+      ],
+      "labels": ["orders", "tracking", "customer-service"],
+      "components": ["order-service", "notification-service", "shipping-service"],
+      "fix_versions": ["v1.0.0"],
+      "dependencies": ["STORY-004"],
+      "created": "2024-01-19T09:00:00Z",
+      "updated": "2024-01-26T14:10:00Z",
+      "sprint_id": "SPRINT-003",
+      "issue_type": "Story"
+    },
+    {
+      "id": "STORY-006",
+      "key": "ECOM-201",
+      "summary": "Product Recommendation Engine",
+      "description": "As a customer, I want to see personalized product recommendations so that I can discover products I might be interested in purchasing.",
+      "story_points": 21,
+      "priority": "medium",
+      "status": "To Do",
+      "assignee": "dev.ml@company.com",
+      "epic_id": "EPIC-002",
+      "acceptance_criteria": [
+        {
+          "id": "AC-006-1",
+          "description": "System tracks user browsing and purchase behavior",
+          "priority": "high",
+          "test_type": "integration"
+        },
+        {
+          "id": "AC-006-2",
+          "description": "Collaborative filtering algorithm generates relevant recommendations",
+          "priority": "high",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-006-3",
+          "description": "Recommendations are displayed on product pages and homepage",
+          "priority": "medium",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-006-4",
+          "description": "Recommendation performance is monitored and optimized",
+          "priority": "medium",
+          "test_type": "non-functional"
+        },
+        {
+          "id": "AC-006-5",
+          "description": "Users can provide feedback on recommendation quality",
+          "priority": "low",
+          "test_type": "functional"
+        }
+      ],
+      "labels": ["ml", "recommendations", "personalization"],
+      "components": ["recommendation-engine", "analytics-service", "frontend-ui"],
+      "fix_versions": ["v2.0.0"],
+      "dependencies": ["STORY-001", "STORY-002", "STORY-004"],
+      "created": "2024-02-01T09:00:00Z",
+      "updated": "2024-02-01T09:00:00Z",
+      "issue_type": "Story"
+    },
+    {
+      "id": "STORY-007",
+      "key": "ECOM-202",
+      "summary": "Customer Reviews and Ratings",
+      "description": "As a customer, I want to read and write product reviews so that I can make informed purchasing decisions and help other customers.",
+      "story_points": 8,
+      "priority": "medium",
+      "status": "To Do",
+      "assignee": "dev.fullstack@company.com",
+      "epic_id": "EPIC-002",
+      "acceptance_criteria": [
+        {
+          "id": "AC-007-1",
+          "description": "Customers can write reviews with ratings (1-5 stars) for purchased products",
+          "priority": "high",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-007-2",
+          "description": "Reviews are displayed on product pages with overall rating",
+          "priority": "high",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-007-3",
+          "description": "Review content is moderated for inappropriate content",
+          "priority": "medium",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-007-4",
+          "description": "Customers can mark reviews as helpful or report inappropriate ones",
+          "priority": "low",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-007-5",
+          "description": "Review statistics influence product search ranking",
+          "priority": "medium",
+          "test_type": "integration"
+        }
+      ],
+      "labels": ["reviews", "ratings", "social"],
+      "components": ["review-service", "moderation-service", "search-service"],
+      "fix_versions": ["v2.0.0"],
+      "dependencies": ["STORY-001", "STORY-002", "STORY-004"],
+      "created": "2024-02-01T10:00:00Z",
+      "updated": "2024-02-01T10:00:00Z",
+      "issue_type": "Story"
+    },
+    {
+      "id": "STORY-008",
+      "key": "ECOM-203",
+      "summary": "Wishlist and Save for Later",
+      "description": "As a customer, I want to save products to a wishlist so that I can easily find and purchase them later.",
+      "story_points": 5,
+      "priority": "low",
+      "status": "To Do",
+      "assignee": "dev.frontend@company.com",
+      "epic_id": "EPIC-002",
+      "acceptance_criteria": [
+        {
+          "id": "AC-008-1",
+          "description": "Customers can add products to their wishlist from any product page",
+          "priority": "medium",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-008-2",
+          "description": "Wishlist is accessible from customer account dashboard",
+          "priority": "medium",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-008-3",
+          "description": "Products can be moved from wishlist to cart easily",
+          "priority": "medium",
+          "test_type": "functional"
+        },
+        {
+          "id": "AC-008-4",
+          "description": "Customers are notified when wishlist items go on sale",
+          "priority": "low",
+          "test_type": "integration"
+        },
+        {
+          "id": "AC-008-5",
+          "description": "Wishlist can be shared with others via link",
+          "priority": "low",
+          "test_type": "functional"
+        }
+      ],
+      "labels": ["wishlist", "social", "convenience"],
+      "components": ["wishlist-service", "notification-service", "frontend-ui"],
+      "fix_versions": ["v2.0.0"],
+      "dependencies": ["STORY-001", "STORY-002", "STORY-003"],
+      "created": "2024-02-01T11:00:00Z",
+      "updated": "2024-02-01T11:00:00Z",
+      "issue_type": "Story"
+    }
+  ],
+  "metadata": {
+    "project_key": "ECOM",
+    "project_name": "E-commerce Platform",
+    "created_date": "2024-01-15T00:00:00Z",
+    "last_updated": "2024-02-01T16:00:00Z",
+    "total_stories": 8,
+    "total_epics": 2,
+    "total_acceptance_criteria": 41,
+    "story_points_total": 89,
+    "priority_distribution": {
+      "critical": 3,
+      "high": 3,
+      "medium": 4,
+      "low": 1
+    },
+    "status_distribution": {
+      "To Do": 7,
+      "In Progress": 1,
+      "Done": 0
+    }
+  }
+}

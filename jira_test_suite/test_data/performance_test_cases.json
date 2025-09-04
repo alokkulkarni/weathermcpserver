@@ -1,0 +1,494 @@
+{
+  "test_cases": [
+    {
+      "acceptance_criteria_id": "AC-001-1",
+      "automation_status": "automated",
+      "description": "Performance test to verify user registration API response time under load",
+      "estimated_execution_time": "10 minutes",
+      "expected_results": [
+        "Response time < 2 seconds under normal load",
+        "Response time < 5 seconds under 100 concurrent users",
+        "No memory leaks during sustained load",
+        "Error rate < 1% under load",
+        "System recovery after load spike"
+      ],
+      "name": "User Registration Performance Under Load",
+      "preconditions": "Load testing tools configured, monitoring enabled",
+      "priority": "medium",
+      "story_id": "STORY-001",
+      "tags": [
+        "performance",
+        "load",
+        "registration"
+      ],
+      "test_data": {
+        "concurrent_users": [
+          10,
+          50,
+          100,
+          200
+        ],
+        "ramp_up_time": "2 minutes",
+        "test_duration": "5 minutes",
+        "expected_response_time": 2000
+      },
+      "test_id": "TC-PERF-001-1.1",
+      "test_steps": [
+        "Setup load testing environment",
+        "Configure 100 concurrent virtual users",
+        "Execute registration load test",
+        "Monitor response times and throughput",
+        "Analyze performance metrics"
+      ],
+      "test_type": "performance"
+    },
+    {
+      "acceptance_criteria_id": "AC-001-2",
+      "automation_status": "automated",
+      "description": "Performance test for email verification system under high volume",
+      "estimated_execution_time": "15 minutes",
+      "expected_results": [
+        "Email queue processing < 30 seconds",
+        "Verification token generation < 500ms",
+        "Email delivery rate > 95%",
+        "Memory usage stable during email bursts",
+        "Database performance maintained"
+      ],
+      "name": "Email Verification Performance Test",
+      "preconditions": "Email service configured, monitoring active",
+      "priority": "medium",
+      "story_id": "STORY-001",
+      "tags": [
+        "performance",
+        "email",
+        "verification"
+      ],
+      "test_data": {
+        "email_burst_size": [
+          100,
+          500,
+          1000
+        ],
+        "processing_time_limit": 30,
+        "success_rate_threshold": 95
+      },
+      "test_id": "TC-PERF-001-2.1",
+      "test_steps": [
+        "Setup email monitoring",
+        "Generate burst of verification requests",
+        "Monitor email queue processing",
+        "Measure token generation time",
+        "Validate delivery success rates"
+      ],
+      "test_type": "performance"
+    },
+    {
+      "acceptance_criteria_id": "AC-002-1",
+      "automation_status": "automated",
+      "description": "Performance test for product catalog search under concurrent load",
+      "estimated_execution_time": "12 minutes",
+      "expected_results": [
+        "Search response time < 1 second",
+        "Database query execution < 500ms",
+        "Search index performance stable",
+        "Memory usage within limits",
+        "No search timeouts under load"
+      ],
+      "name": "Product Search Performance Testing",
+      "preconditions": "Product database populated, search indexing complete",
+      "priority": "high",
+      "story_id": "STORY-002",
+      "tags": [
+        "performance",
+        "search",
+        "database"
+      ],
+      "test_data": {
+        "concurrent_searches": [
+          50,
+          100,
+          200
+        ],
+        "search_terms": [
+          "electronics",
+          "laptop",
+          "phone",
+          "clothing"
+        ],
+        "response_time_limit": 1000
+      },
+      "test_id": "TC-PERF-002-1.1",
+      "test_steps": [
+        "Populate product database with test data",
+        "Configure concurrent search simulation",
+        "Execute search performance test",
+        "Monitor database query performance",
+        "Analyze search response times"
+      ],
+      "test_type": "performance"
+    },
+    {
+      "acceptance_criteria_id": "AC-002-3",
+      "automation_status": "automated",
+      "description": "Performance test for product filtering with large dataset",
+      "estimated_execution_time": "8 minutes",
+      "expected_results": [
+        "Filter response time < 2 seconds",
+        "Database indexing effective",
+        "Memory usage optimized",
+        "Filter combinations processed efficiently",
+        "UI responsiveness maintained"
+      ],
+      "name": "Product Filtering Performance Test",
+      "preconditions": "Large product dataset (10k+ products), filters configured",
+      "priority": "medium",
+      "story_id": "STORY-002",
+      "tags": [
+        "performance",
+        "filtering",
+        "scalability"
+      ],
+      "test_data": {
+        "product_count": 10000,
+        "filter_combinations": [
+          "category+price",
+          "brand+rating",
+          "category+brand+price"
+        ],
+        "response_time_limit": 2000
+      },
+      "test_id": "TC-PERF-002-3.1",
+      "test_steps": [
+        "Setup large product dataset",
+        "Configure multiple filter criteria",
+        "Execute filtering performance test",
+        "Monitor database query optimization",
+        "Measure UI rendering performance"
+      ],
+      "test_type": "performance"
+    },
+    {
+      "acceptance_criteria_id": "AC-003-1",
+      "automation_status": "automated",
+      "description": "Performance test for shopping cart operations under concurrent load",
+      "estimated_execution_time": "10 minutes",
+      "expected_results": [
+        "Cart update response time < 1 second",
+        "Session management performance stable",
+        "Database transaction throughput adequate",
+        "Memory usage optimized",
+        "No cart data corruption under load"
+      ],
+      "name": "Shopping Cart Performance Under Load",
+      "preconditions": "Cart service configured, session management active",
+      "priority": "high",
+      "story_id": "STORY-003",
+      "tags": [
+        "performance",
+        "cart",
+        "transactions"
+      ],
+      "test_data": {
+        "concurrent_carts": [
+          25,
+          50,
+          100
+        ],
+        "cart_operations": [
+          "add",
+          "update",
+          "remove",
+          "clear"
+        ],
+        "response_time_limit": 1000
+      },
+      "test_id": "TC-PERF-003-1.1",
+      "test_steps": [
+        "Setup concurrent cart simulations",
+        "Execute cart operations load test",
+        "Monitor session performance",
+        "Analyze transaction throughput",
+        "Validate cart data consistency"
+      ],
+      "test_type": "performance"
+    },
+    {
+      "acceptance_criteria_id": "AC-004-1",
+      "automation_status": "automated",
+      "description": "Performance test for checkout process under peak load conditions",
+      "estimated_execution_time": "15 minutes",
+      "expected_results": [
+        "Checkout completion time < 10 seconds",
+        "Payment processing latency < 3 seconds",
+        "Order creation performance adequate",
+        "Database transaction speed maintained",
+        "No checkout failures under load"
+      ],
+      "name": "Checkout Process Performance Test",
+      "preconditions": "Payment gateway configured, order system ready",
+      "priority": "critical",
+      "story_id": "STORY-004",
+      "tags": [
+        "performance",
+        "checkout",
+        "critical"
+      ],
+      "test_data": {
+        "concurrent_checkouts": [
+          10,
+          25,
+          50
+        ],
+        "checkout_steps": [
+          "cart_review",
+          "payment_info",
+          "order_confirm"
+        ],
+        "completion_time_limit": 10000
+      },
+      "test_id": "TC-PERF-004-1.1",
+      "test_steps": [
+        "Setup checkout load simulation",
+        "Execute concurrent checkout processes",
+        "Monitor payment gateway performance",
+        "Track order creation times",
+        "Analyze checkout completion rates"
+      ],
+      "test_type": "performance"
+    },
+    {
+      "acceptance_criteria_id": "AC-004-2",
+      "automation_status": "automated",
+      "description": "Performance test for payment processing throughput and reliability",
+      "estimated_execution_time": "12 minutes",
+      "expected_results": [
+        "Payment processing time < 3 seconds",
+        "Payment gateway response time stable",
+        "Transaction throughput meets requirements",
+        "Error rate < 0.1% for payments",
+        "Payment retry mechanism performance"
+      ],
+      "name": "Payment Processing Performance Test",
+      "preconditions": "Payment gateway sandbox configured, monitoring enabled",
+      "priority": "critical",
+      "story_id": "STORY-004",
+      "tags": [
+        "performance",
+        "payment",
+        "throughput"
+      ],
+      "test_data": {
+        "payment_volume": [
+          10,
+          50,
+          100
+        ],
+        "payment_amounts": [
+          10.99,
+          99.99,
+          999.99
+        ],
+        "processing_time_limit": 3000
+      },
+      "test_id": "TC-PERF-004-2.1",
+      "test_steps": [
+        "Configure payment volume simulation",
+        "Execute payment processing load test",
+        "Monitor gateway response times",
+        "Track transaction success rates",
+        "Analyze payment retry performance"
+      ],
+      "test_type": "performance"
+    },
+    {
+      "acceptance_criteria_id": "AC-005-1",
+      "automation_status": "automated",
+      "description": "Performance test for order management system under high order volume",
+      "estimated_execution_time": "12 minutes",
+      "expected_results": [
+        "Order lookup time < 1 second",
+        "Order status update performance adequate",
+        "Database query optimization effective",
+        "Order history retrieval < 2 seconds",
+        "System performance stable under load"
+      ],
+      "name": "Order Management Performance Test",
+      "preconditions": "Order database populated, indexing configured",
+      "priority": "medium",
+      "story_id": "STORY-005",
+      "tags": [
+        "performance",
+        "orders",
+        "database"
+      ],
+      "test_data": {
+        "order_volume": [
+          100,
+          500,
+          1000
+        ],
+        "lookup_operations": [
+          "by_id",
+          "by_customer",
+          "by_status"
+        ],
+        "response_time_limit": 1000
+      },
+      "test_id": "TC-PERF-005-1.1",
+      "test_steps": [
+        "Populate order database with test data",
+        "Setup order lookup simulations",
+        "Execute order management load test",
+        "Monitor database query performance",
+        "Analyze order retrieval times"
+      ],
+      "test_type": "performance"
+    },
+    {
+      "acceptance_criteria_id": "AC-006-2",
+      "automation_status": "automated",
+      "description": "Performance test for user behavior analytics data processing",
+      "estimated_execution_time": "10 minutes",
+      "expected_results": [
+        "Analytics data ingestion < 100ms per event",
+        "Real-time processing performance adequate",
+        "Data aggregation within time limits",
+        "Storage optimization effective",
+        "Analytics query performance maintained"
+      ],
+      "name": "User Analytics Performance Test",
+      "preconditions": "Analytics system configured, data pipeline active",
+      "priority": "low",
+      "story_id": "STORY-006",
+      "tags": [
+        "performance",
+        "analytics",
+        "data"
+      ],
+      "test_data": {
+        "event_volume": [
+          1000,
+          5000,
+          10000
+        ],
+        "event_types": [
+          "page_view",
+          "click",
+          "purchase",
+          "search"
+        ],
+        "ingestion_limit": 100
+      },
+      "test_id": "TC-PERF-006-2.1",
+      "test_steps": [
+        "Setup analytics event simulation",
+        "Execute high-volume event ingestion",
+        "Monitor data processing performance",
+        "Analyze aggregation times",
+        "Validate query response times"
+      ],
+      "test_type": "performance"
+    },
+    {
+      "acceptance_criteria_id": "AC-007-2",
+      "automation_status": "automated",
+      "description": "Performance test for product review submission and retrieval",
+      "estimated_execution_time": "8 minutes",
+      "expected_results": [
+        "Review submission time < 2 seconds",
+        "Review retrieval performance adequate",
+        "Review moderation processing efficient",
+        "Database performance stable",
+        "Review display loading < 1 second"
+      ],
+      "name": "Product Review Performance Test",
+      "preconditions": "Review system configured, moderation active",
+      "priority": "low",
+      "story_id": "STORY-007",
+      "tags": [
+        "performance",
+        "reviews",
+        "moderation"
+      ],
+      "test_data": {
+        "review_volume": [
+          50,
+          100,
+          200
+        ],
+        "review_lengths": [
+          "short",
+          "medium",
+          "long"
+        ],
+        "submission_time_limit": 2000
+      },
+      "test_id": "TC-PERF-007-2.1",
+      "test_steps": [
+        "Setup review submission simulation",
+        "Execute concurrent review submissions",
+        "Monitor moderation processing",
+        "Track review retrieval times",
+        "Analyze display performance"
+      ],
+      "test_type": "performance"
+    },
+    {
+      "acceptance_criteria_id": "AC-008-2",
+      "automation_status": "automated",
+      "description": "Performance test for wishlist operations under concurrent access",
+      "estimated_execution_time": "6 minutes",
+      "expected_results": [
+        "Wishlist update time < 1 second",
+        "Concurrent access handling efficient",
+        "Database transaction performance adequate",
+        "Memory usage optimized",
+        "Wishlist sharing performance stable"
+      ],
+      "name": "Wishlist Performance Test",
+      "preconditions": "Wishlist service configured, user accounts ready",
+      "priority": "low",
+      "story_id": "STORY-008",
+      "tags": [
+        "performance",
+        "wishlist",
+        "concurrency"
+      ],
+      "test_data": {
+        "concurrent_users": [
+          25,
+          50,
+          100
+        ],
+        "wishlist_operations": [
+          "add",
+          "remove",
+          "view",
+          "share"
+        ],
+        "update_time_limit": 1000
+      },
+      "test_id": "TC-PERF-008-2.1",
+      "test_steps": [
+        "Setup concurrent wishlist access",
+        "Execute wishlist operations load test",
+        "Monitor database performance",
+        "Track update response times",
+        "Validate sharing functionality performance"
+      ],
+      "test_type": "performance"
+    }
+  ],
+  "test_generation_metadata": {
+    "acceptance_criteria_coverage": "26%",
+    "generated_by": "MCP LLM Agent",
+    "generation_timestamp": "2025-09-03T00:00:00Z",
+    "source_data": "sample_jira_data.json",
+    "story_coverage": "100%",
+    "test_types_generated": [
+      "performance"
+    ],
+    "total_test_cases": 11
+  },
+  "test_type": "performance"
+}

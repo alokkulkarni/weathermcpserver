@@ -1,0 +1,609 @@
+{
+  "test_cases": [
+    {
+      "acceptance_criteria_id": "AC-001-1",
+      "automation_status": "manual",
+      "description": "Exploratory test to discover edge cases in user registration workflow",
+      "estimated_execution_time": "15 minutes",
+      "expected_results": [
+        "Uncover registration edge cases",
+        "Document unexpected behaviors",
+        "Identify usability issues",
+        "Find boundary condition problems",
+        "Discover integration gaps"
+      ],
+      "name": "User Registration Edge Case Discovery",
+      "preconditions": "Registration system accessible, exploratory testing approach defined",
+      "priority": "medium",
+      "story_id": "STORY-001",
+      "tags": [
+        "exploratory",
+        "edge-cases",
+        "usability"
+      ],
+      "test_data": {
+        "exploration_areas": [
+          "extreme_inputs",
+          "unusual_user_flows",
+          "concurrent_registrations",
+          "partial_completions"
+        ],
+        "session_duration": "15 minutes"
+      },
+      "test_id": "TC-EXP-001-1.1",
+      "test_steps": [
+        "Explore registration with extreme inputs",
+        "Test unusual user interaction patterns",
+        "Attempt concurrent registrations",
+        "Test partial form completion scenarios",
+        "Document all unexpected behaviors"
+      ],
+      "test_type": "exploratory"
+    },
+    {
+      "acceptance_criteria_id": "AC-001-2",
+      "automation_status": "manual",
+      "description": "Exploratory test for email verification edge cases and user experience",
+      "estimated_execution_time": "12 minutes",
+      "expected_results": [
+        "Discover email verification edge cases",
+        "Identify user confusion points",
+        "Find timing-related issues",
+        "Document error recovery scenarios",
+        "Uncover verification bypass attempts"
+      ],
+      "name": "Email Verification Edge Case Exploration",
+      "preconditions": "Email verification system active, multiple email providers available",
+      "priority": "low",
+      "story_id": "STORY-001",
+      "tags": [
+        "exploratory",
+        "email",
+        "verification"
+      ],
+      "test_data": {
+        "email_providers": [
+          "gmail",
+          "yahoo",
+          "outlook",
+          "custom_domain"
+        ],
+        "exploration_focus": [
+          "timing_issues",
+          "multiple_attempts",
+          "browser_variations"
+        ]
+      },
+      "test_id": "TC-EXP-001-2.1",
+      "test_steps": [
+        "Test verification with various email providers",
+        "Explore timing edge cases",
+        "Test multiple verification attempts",
+        "Attempt verification bypass scenarios",
+        "Document user experience issues"
+      ],
+      "test_type": "exploratory"
+    },
+    {
+      "acceptance_criteria_id": "AC-002-1",
+      "automation_status": "manual",
+      "description": "Exploratory test to discover product search edge cases and unexpected behaviors",
+      "estimated_execution_time": "18 minutes",
+      "expected_results": [
+        "Uncover search query edge cases",
+        "Identify search result inconsistencies",
+        "Find performance bottlenecks",
+        "Document unexpected search behaviors",
+        "Discover usability improvements"
+      ],
+      "name": "Product Search Edge Case Discovery",
+      "preconditions": "Product catalog with diverse data, search functionality active",
+      "priority": "medium",
+      "story_id": "STORY-002",
+      "tags": [
+        "exploratory",
+        "search",
+        "performance"
+      ],
+      "test_data": {
+        "search_scenarios": [
+          "special_characters",
+          "very_long_queries",
+          "empty_queries",
+          "unicode_characters",
+          "sql_like_patterns"
+        ],
+        "session_duration": "18 minutes"
+      },
+      "test_id": "TC-EXP-002-1.1",
+      "test_steps": [
+        "Explore search with special characters",
+        "Test extremely long search queries",
+        "Try empty and whitespace-only searches",
+        "Test unicode and international characters",
+        "Explore SQL-like patterns in search",
+        "Document performance and usability issues"
+      ],
+      "test_type": "exploratory"
+    },
+    {
+      "acceptance_criteria_id": "AC-002-3",
+      "automation_status": "manual",
+      "description": "Exploratory test for product filtering combinations and edge cases",
+      "estimated_execution_time": "20 minutes",
+      "expected_results": [
+        "Discover complex filter combinations",
+        "Identify filter logic issues",
+        "Find UI/UX problems with filters",
+        "Document performance with multiple filters",
+        "Uncover filter interaction bugs"
+      ],
+      "name": "Product Filtering Edge Case Exploration",
+      "preconditions": "Product catalog with multiple filter options",
+      "priority": "low",
+      "story_id": "STORY-002",
+      "tags": [
+        "exploratory",
+        "filters",
+        "combinations"
+      ],
+      "test_data": {
+        "filter_combinations": [
+          "all_filters_active",
+          "contradictory_filters",
+          "rapid_filter_changes",
+          "filter_boundary_values"
+        ],
+        "exploration_time": "20 minutes"
+      },
+      "test_id": "TC-EXP-002-3.1",
+      "test_steps": [
+        "Apply all available filters simultaneously",
+        "Test contradictory filter combinations",
+        "Rapidly change filter selections",
+        "Test filter boundary values",
+        "Explore filter reset scenarios",
+        "Document performance and logic issues"
+      ],
+      "test_type": "exploratory"
+    },
+    {
+      "acceptance_criteria_id": "AC-003-1",
+      "automation_status": "manual",
+      "description": "Exploratory test for shopping cart edge cases and unusual user behaviors",
+      "estimated_execution_time": "16 minutes",
+      "expected_results": [
+        "Discover cart manipulation edge cases",
+        "Identify session management issues",
+        "Find concurrent access problems",
+        "Document cart state inconsistencies",
+        "Uncover cart limit scenarios"
+      ],
+      "name": "Shopping Cart Edge Case Discovery",
+      "preconditions": "Shopping cart functionality active, multiple product types available",
+      "priority": "medium",
+      "story_id": "STORY-003",
+      "tags": [
+        "exploratory",
+        "cart",
+        "state-management"
+      ],
+      "test_data": {
+        "cart_scenarios": [
+          "large_quantities",
+          "multiple_sessions",
+          "expired_sessions",
+          "concurrent_modifications",
+          "cart_limits"
+        ],
+        "session_duration": "16 minutes"
+      },
+      "test_id": "TC-EXP-003-1.1",
+      "test_steps": [
+        "Add extremely large quantities to cart",
+        "Test cart behavior across multiple sessions",
+        "Explore cart with expired sessions",
+        "Test concurrent cart modifications",
+        "Push cart to system limits",
+        "Document state management issues"
+      ],
+      "test_type": "exploratory"
+    },
+    {
+      "acceptance_criteria_id": "AC-004-1",
+      "automation_status": "manual",
+      "description": "Exploratory test for checkout process edge cases and failure scenarios",
+      "estimated_execution_time": "25 minutes",
+      "expected_results": [
+        "Discover checkout interruption scenarios",
+        "Identify payment flow edge cases",
+        "Find order creation inconsistencies",
+        "Document error recovery paths",
+        "Uncover checkout security issues"
+      ],
+      "name": "Checkout Process Edge Case Exploration",
+      "preconditions": "Checkout system configured, payment methods available",
+      "priority": "high",
+      "story_id": "STORY-004",
+      "tags": [
+        "exploratory",
+        "checkout",
+        "critical"
+      ],
+      "test_data": {
+        "checkout_scenarios": [
+          "interrupted_flows",
+          "payment_failures",
+          "browser_crashes",
+          "network_issues",
+          "invalid_payment_data"
+        ],
+        "exploration_time": "25 minutes"
+      },
+      "test_id": "TC-EXP-004-1.1",
+      "test_steps": [
+        "Interrupt checkout at various stages",
+        "Test with invalid payment information",
+        "Simulate browser crashes during checkout",
+        "Test checkout with network interruptions",
+        "Explore payment failure recovery",
+        "Document critical edge cases"
+      ],
+      "test_type": "exploratory"
+    },
+    {
+      "acceptance_criteria_id": "AC-004-2",
+      "automation_status": "manual",
+      "description": "Exploratory test for payment method edge cases and security scenarios",
+      "estimated_execution_time": "20 minutes",
+      "expected_results": [
+        "Discover payment method edge cases",
+        "Identify security vulnerabilities",
+        "Find payment flow inconsistencies",
+        "Document fraud prevention effectiveness",
+        "Uncover payment integration issues"
+      ],
+      "name": "Payment Method Edge Case Discovery",
+      "preconditions": "Multiple payment methods configured, sandbox environment",
+      "priority": "high",
+      "story_id": "STORY-004",
+      "tags": [
+        "exploratory",
+        "payment",
+        "security"
+      ],
+      "test_data": {
+        "payment_scenarios": [
+          "expired_cards",
+          "insufficient_funds",
+          "international_cards",
+          "prepaid_cards",
+          "payment_retries"
+        ],
+        "session_duration": "20 minutes"
+      },
+      "test_id": "TC-EXP-004-2.1",
+      "test_steps": [
+        "Test with expired payment methods",
+        "Explore insufficient funds scenarios",
+        "Test international payment methods",
+        "Try prepaid card limitations",
+        "Explore payment retry mechanisms",
+        "Document security and integration issues"
+      ],
+      "test_type": "exploratory"
+    },
+    {
+      "acceptance_criteria_id": "AC-005-1",
+      "automation_status": "manual",
+      "description": "Exploratory test for order tracking edge cases and unusual scenarios",
+      "estimated_execution_time": "14 minutes",
+      "expected_results": [
+        "Discover order tracking edge cases",
+        "Identify tracking information gaps",
+        "Find status update inconsistencies",
+        "Document user confusion points",
+        "Uncover tracking system limitations"
+      ],
+      "name": "Order Tracking Edge Case Exploration",
+      "preconditions": "Order tracking system active, various order states available",
+      "priority": "low",
+      "story_id": "STORY-005",
+      "tags": [
+        "exploratory",
+        "tracking",
+        "orders"
+      ],
+      "test_data": {
+        "tracking_scenarios": [
+          "invalid_tracking_numbers",
+          "delayed_updates",
+          "missing_orders",
+          "bulk_order_tracking",
+          "tracking_across_browsers"
+        ],
+        "exploration_time": "14 minutes"
+      },
+      "test_id": "TC-EXP-005-1.1",
+      "test_steps": [
+        "Test with invalid tracking numbers",
+        "Explore delayed status updates",
+        "Search for non-existent orders",
+        "Test bulk order tracking scenarios",
+        "Track orders across different browsers",
+        "Document tracking limitations"
+      ],
+      "test_type": "exploratory"
+    },
+    {
+      "acceptance_criteria_id": "AC-006-1",
+      "automation_status": "manual",
+      "description": "Exploratory test for user analytics edge cases and privacy scenarios",
+      "estimated_execution_time": "12 minutes",
+      "expected_results": [
+        "Discover analytics tracking edge cases",
+        "Identify privacy control issues",
+        "Find data collection inconsistencies",
+        "Document opt-out effectiveness",
+        "Uncover analytics bypass scenarios"
+      ],
+      "name": "User Analytics Edge Case Discovery",
+      "preconditions": "Analytics system active, privacy controls available",
+      "priority": "low",
+      "story_id": "STORY-006",
+      "tags": [
+        "exploratory",
+        "analytics",
+        "privacy"
+      ],
+      "test_data": {
+        "analytics_scenarios": [
+          "disabled_cookies",
+          "private_browsing",
+          "ad_blockers",
+          "script_blockers",
+          "privacy_modes"
+        ],
+        "session_duration": "12 minutes"
+      },
+      "test_id": "TC-EXP-006-1.1",
+      "test_steps": [
+        "Test analytics with disabled cookies",
+        "Explore private browsing mode",
+        "Test with ad blockers enabled",
+        "Try script blockers",
+        "Test various privacy modes",
+        "Document analytics effectiveness"
+      ],
+      "test_type": "exploratory"
+    },
+    {
+      "acceptance_criteria_id": "AC-007-1",
+      "automation_status": "manual",
+      "description": "Exploratory test for product review edge cases and abuse scenarios",
+      "estimated_execution_time": "18 minutes",
+      "expected_results": [
+        "Discover review submission edge cases",
+        "Identify spam and abuse scenarios",
+        "Find moderation system gaps",
+        "Document review manipulation attempts",
+        "Uncover review system vulnerabilities"
+      ],
+      "name": "Product Review Edge Case Exploration",
+      "preconditions": "Review system active, moderation enabled",
+      "priority": "medium",
+      "story_id": "STORY-007",
+      "tags": [
+        "exploratory",
+        "reviews",
+        "abuse"
+      ],
+      "test_data": {
+        "review_scenarios": [
+          "extremely_long_reviews",
+          "special_characters",
+          "multiple_reviews",
+          "fake_reviews",
+          "review_bombing"
+        ],
+        "exploration_time": "18 minutes"
+      },
+      "test_id": "TC-EXP-007-1.1",
+      "test_steps": [
+        "Submit extremely long reviews",
+        "Test special characters in reviews",
+        "Attempt multiple reviews for same product",
+        "Explore fake review creation",
+        "Test review bombing scenarios",
+        "Document moderation effectiveness"
+      ],
+      "test_type": "exploratory"
+    },
+    {
+      "acceptance_criteria_id": "AC-008-1",
+      "automation_status": "manual",
+      "description": "Exploratory test for wishlist edge cases and sharing scenarios",
+      "estimated_execution_time": "10 minutes",
+      "expected_results": [
+        "Discover wishlist management edge cases",
+        "Identify sharing mechanism issues",
+        "Find wishlist limit scenarios",
+        "Document cross-user wishlist behaviors",
+        "Uncover wishlist synchronization issues"
+      ],
+      "name": "Wishlist Edge Case Discovery",
+      "preconditions": "Wishlist functionality active, sharing features enabled",
+      "priority": "low",
+      "story_id": "STORY-008",
+      "tags": [
+        "exploratory",
+        "wishlist",
+        "sharing"
+      ],
+      "test_data": {
+        "wishlist_scenarios": [
+          "large_wishlists",
+          "shared_wishlists",
+          "deleted_products",
+          "private_wishlists",
+          "wishlist_limits"
+        ],
+        "session_duration": "10 minutes"
+      },
+      "test_id": "TC-EXP-008-1.1",
+      "test_steps": [
+        "Create extremely large wishlists",
+        "Test wishlist sharing mechanisms",
+        "Add deleted products to wishlist",
+        "Explore private wishlist behaviors",
+        "Test wishlist size limits",
+        "Document synchronization issues"
+      ],
+      "test_type": "exploratory"
+    },
+    {
+      "acceptance_criteria_id": "AC-003-2",
+      "automation_status": "manual",
+      "description": "Exploratory test for cross-browser cart behavior and compatibility",
+      "estimated_execution_time": "22 minutes",
+      "expected_results": [
+        "Discover browser-specific cart issues",
+        "Identify compatibility problems",
+        "Find session transfer issues",
+        "Document browser limitation impacts",
+        "Uncover cross-browser cart bugs"
+      ],
+      "name": "Cross-Browser Cart Behavior Exploration",
+      "preconditions": "Multiple browsers available, cart functionality active",
+      "priority": "medium",
+      "story_id": "STORY-003",
+      "tags": [
+        "exploratory",
+        "cross-browser",
+        "compatibility"
+      ],
+      "test_data": {
+        "browsers": [
+          "chrome",
+          "firefox",
+          "safari",
+          "edge",
+          "mobile"
+        ],
+        "cart_scenarios": [
+          "session_transfer",
+          "storage_differences",
+          "cookie_handling",
+          "javascript_variations"
+        ],
+        "exploration_time": "22 minutes"
+      },
+      "test_id": "TC-EXP-003-2.1",
+      "test_steps": [
+        "Test cart behavior across different browsers",
+        "Explore session transfer between browsers",
+        "Test cart storage mechanisms",
+        "Compare cookie handling differences",
+        "Test JavaScript compatibility",
+        "Document browser-specific issues"
+      ],
+      "test_type": "exploratory"
+    },
+    {
+      "acceptance_criteria_id": "AC-002-2",
+      "automation_status": "manual",
+      "description": "Exploratory test for mobile product catalog edge cases and usability",
+      "estimated_execution_time": "25 minutes",
+      "expected_results": [
+        "Discover mobile-specific catalog issues",
+        "Identify touch interaction problems",
+        "Find responsive design edge cases",
+        "Document mobile performance issues",
+        "Uncover mobile usability problems"
+      ],
+      "name": "Mobile Product Catalog Edge Case Discovery",
+      "preconditions": "Mobile devices or emulation available, product catalog accessible",
+      "priority": "medium",
+      "story_id": "STORY-002",
+      "tags": [
+        "exploratory",
+        "mobile",
+        "usability"
+      ],
+      "test_data": {
+        "mobile_scenarios": [
+          "touch_gestures",
+          "orientation_changes",
+          "small_screens",
+          "slow_connections",
+          "offline_behavior"
+        ],
+        "exploration_time": "25 minutes"
+      },
+      "test_id": "TC-EXP-002-2.1",
+      "test_steps": [
+        "Test touch gestures on catalog",
+        "Explore orientation change behavior",
+        "Test on various small screen sizes",
+        "Simulate slow network connections",
+        "Test offline catalog behavior",
+        "Document mobile-specific issues"
+      ],
+      "test_type": "exploratory"
+    },
+    {
+      "acceptance_criteria_id": "AC-001-3",
+      "automation_status": "manual",
+      "description": "Exploratory test for user authentication edge cases and security scenarios",
+      "estimated_execution_time": "20 minutes",
+      "expected_results": [
+        "Discover authentication bypass attempts",
+        "Identify session management issues",
+        "Find password security gaps",
+        "Document social engineering vulnerabilities",
+        "Uncover authentication timing issues"
+      ],
+      "name": "User Authentication Security Edge Case Exploration",
+      "preconditions": "Authentication system active, security monitoring available",
+      "priority": "high",
+      "story_id": "STORY-001",
+      "tags": [
+        "exploratory",
+        "security",
+        "authentication"
+      ],
+      "test_data": {
+        "security_scenarios": [
+          "brute_force_attempts",
+          "session_hijacking",
+          "password_enumeration",
+          "timing_attacks",
+          "social_engineering"
+        ],
+        "exploration_time": "20 minutes"
+      },
+      "test_id": "TC-EXP-001-3.1",
+      "test_steps": [
+        "Attempt authentication bypass techniques",
+        "Explore session management vulnerabilities",
+        "Test password enumeration scenarios",
+        "Try timing attack patterns",
+        "Document security vulnerabilities",
+        "Test rate limiting effectiveness"
+      ],
+      "test_type": "exploratory"
+    }
+  ],
+  "test_generation_metadata": {
+    "acceptance_criteria_coverage": "36%",
+    "generated_by": "MCP LLM Agent",
+    "generation_timestamp": "2025-09-03T00:00:00Z",
+    "source_data": "sample_jira_data.json",
+    "story_coverage": "100%",
+    "test_types_generated": [
+      "exploratory"
+    ],
+    "total_test_cases": 14
+  },
+  "test_type": "exploratory"
+}

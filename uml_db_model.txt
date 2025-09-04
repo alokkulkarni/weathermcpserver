@@ -1,0 +1,272 @@
+erDiagram
+    PROJECTS {
+        integer id PK
+        varchar jira_project_key
+        varchar name
+        text description
+        varchar project_type
+        varchar lead
+        varchar url
+        varchar avatar_url
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    BOARDS {
+        integer id PK
+        integer jira_board_id
+        varchar name
+        varchar type
+        integer project_id FK
+        varchar location
+        boolean can_edit
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    SPRINTS {
+        integer id PK
+        varchar jira_id
+        integer board_id FK
+        varchar name
+        varchar state
+        timestamptz start_date
+        timestamptz end_date
+        timestamptz complete_date
+        text goal
+        boolean is_active
+        timestamptz last_sync_at
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    ISSUES {
+        integer id PK
+        varchar jira_id
+        varchar jira_key
+        integer sprint_id FK
+        text summary
+        text description
+        varchar issue_type
+        varchar status
+        varchar priority
+        varchar assignee_id
+        varchar assignee_name
+        varchar reporter_id
+        varchar reporter_name
+        numeric story_points
+        timestamptz created
+        timestamptz updated
+        timestamptz resolved
+        varchar parent_id
+        varchar parent_key
+        jsonb labels
+        jsonb components
+        jsonb fix_versions
+        timestamptz last_sync_at
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    SPRINT_METRICS {
+        integer id PK
+        integer sprint_id FK
+        numeric velocity
+        numeric churn_rate
+        numeric completion_rate
+        jsonb team_members
+        numeric total_story_points
+        numeric completed_story_points
+        numeric added_story_points
+        numeric removed_story_points
+        integer total_issues
+        integer completed_issues
+        integer added_issues
+        integer removed_issues
+        numeric average_cycle_time
+        numeric average_lead_time
+        numeric scope_change_percent
+        timestamptz calculated_at
+        timestamptz created_at
+        timestamptz updated_at
+        jsonb issue_type_breakdown
+        text commentary
+        numeric defect_leakage_rate
+        numeric quality_rate
+        integer total_defects
+        integer completed_defects
+        jsonb story_points_breakdown
+        numeric replanning_rate
+        integer replanning_count
+        integer replanning_from_current_sprint
+        integer replanning_to_current_sprint
+    }
+
+    BOARD_METRICS {
+        integer id PK
+        integer board_id FK
+        numeric average_velocity
+        numeric average_churn_rate
+        numeric average_completion_rate
+        integer total_sprints
+        integer active_sprints
+        integer completed_sprints
+        numeric total_story_points
+        numeric average_cycle_time
+        numeric average_lead_time
+        jsonb team_members
+        numeric predicted_velocity
+        user_defined velocity_trend
+        timestamptz calculated_at
+        timestamptz created_at
+        timestamptz updated_at
+        user_defined churn_rate_trend
+        numeric average_defect_leakage_rate
+        numeric average_quality_rate
+        integer total_defects
+    }
+
+    KANBAN_BOARDS {
+        integer id PK
+        integer jira_board_id
+        varchar name
+        varchar type
+        integer project_id FK
+        varchar location
+        boolean can_edit
+        jsonb column_config
+        jsonb swimlane_config
+        timestamptz last_sync_at
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    KANBAN_ISSUES {
+        integer id PK
+        varchar jira_id
+        varchar key
+        integer kanban_board_id FK
+        text summary
+        text description
+        varchar issue_type
+        varchar status
+        varchar status_category
+        varchar priority
+        varchar assignee_id
+        varchar assignee_name
+        varchar reporter_id
+        varchar reporter_name
+        numeric story_points
+        timestamptz created
+        timestamptz updated
+        timestamptz resolved
+        varchar parent_id
+        varchar parent_key
+        array labels
+        array components
+        array fix_versions
+        varchar column_id
+        varchar column_name
+        varchar swimlane_id
+        varchar swimlane_name
+        varchar rank
+        boolean flagged
+        text blocked_reason
+        timestamptz last_sync_at
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    KANBAN_METRICS {
+        integer id PK
+        integer kanban_board_id FK
+        timestamptz calculated_at
+        integer total_issues
+        integer todo_issues
+        integer in_progress_issues
+        integer done_issues
+        integer blocked_issues
+        integer flagged_issues
+        jsonb column_metrics
+        numeric average_cycle_time
+        numeric median_cycle_time
+        numeric average_lead_time
+        numeric median_lead_time
+        array weekly_throughput
+        array monthly_throughput
+        integer wip_violations
+        jsonb wip_utilization
+        numeric average_age_in_progress
+        numeric oldest_issue_age
+        numeric flow_efficiency
+        jsonb issue_type_breakdown
+        jsonb priority_breakdown
+        jsonb assignee_breakdown
+        timestamptz created_at
+        timestamptz updated_at
+        array cycle_times
+        array lead_times
+    }
+
+    ISSUE_CHANGELOG {
+        integer id PK
+        integer issue_id FK
+        varchar jira_issue_key
+        timestamptz change_date
+        varchar field
+        text from_value
+        text to_value
+        integer from_sprint_id FK
+        integer to_sprint_id FK
+        user_defined change_type
+        varchar author
+        numeric story_points_change
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    SYNC_OPERATIONS {
+        integer id PK
+        user_defined sync_type
+        timestamptz start_time
+        timestamptz end_time
+        user_defined status
+        json project_keys
+        json board_ids
+        json sprint_ids
+        json results
+        text error
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    MIGRATIONS {
+        integer id PK
+        varchar name
+        timestamptz executed_at
+    }
+
+    DISTRIBUTED_LOCKS {
+        integer id PK
+        varchar lock_name
+        varchar pod_id
+        timestamptz acquired_at
+        timestamptz expires_at
+        timestamptz renewed_at
+        boolean is_active
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    %% Relationships
+    PROJECTS ||--o{ BOARDS : "has"
+    PROJECTS ||--o{ KANBAN_BOARDS : "has"
+    BOARDS ||--o{ SPRINTS : "contains"
+    BOARDS ||--o{ BOARD_METRICS : "has_metrics"
+    SPRINTS ||--o{ ISSUES : "contains"
+    SPRINTS ||--o{ SPRINT_METRICS : "has_metrics"
+    KANBAN_BOARDS ||--o{ KANBAN_ISSUES : "contains"
+    KANBAN_BOARDS ||--o{ KANBAN_METRICS : "has_metrics"
+    ISSUES ||--o{ ISSUE_CHANGELOG : "tracks_changes"
+    SPRINTS ||--o{ ISSUE_CHANGELOG : "from_sprint"
+    SPRINTS ||--o{ ISSUE_CHANGELOG : "to_sprint"

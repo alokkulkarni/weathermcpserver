@@ -1,0 +1,170 @@
+```
+METRICS DASHBOARD DATABASE SCHEMA - UML RELATIONSHIP DIAGRAM
+================================================================
+
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│    PROJECTS     │    │     BOARDS      │    │  KANBAN_BOARDS  │
+├─────────────────┤    ├─────────────────┤    ├─────────────────┤
+│ id (PK)         │◄──┐│ id (PK)         │    │ id (PK)         │
+│ jira_project_key│   ││ jira_board_id   │    │ jira_board_id   │
+│ name            │   ││ name            │    │ name            │
+│ description     │   ││ type            │    │ type            │
+│ project_type    │   ││ project_id (FK) │────┘│ project_id (FK) │─┐
+│ lead            │   ││ location        │     │ location        │ │
+│ url             │   ││ can_edit        │     │ can_edit        │ │
+│ avatar_url      │   │└─────────────────┘     │ column_config   │ │
+│ created_at      │   │         │              │ swimlane_config │ │
+│ updated_at      │   │         │              │ last_sync_at    │ │
+└─────────────────┘   │         │              │ created_at      │ │
+                      │         │              │ updated_at      │ │
+                      │         │              └─────────────────┘ │
+                      │         │                        │         │
+                      │         ▼                        │         │
+                      │ ┌─────────────────┐               │         │
+                      │ │    SPRINTS      │               │         │
+                      │ ├─────────────────┤               │         │
+                      │ │ id (PK)         │               │         │
+                      │ │ jira_id         │               │         │
+                      │ │ board_id (FK)   │───────────────┘         │
+                      │ │ name            │                         │
+                      │ │ state           │                         │
+                      │ │ start_date      │                         │
+                      │ │ end_date        │                         │
+                      │ │ complete_date   │                         │
+                      │ │ goal            │                         │
+                      │ │ is_active       │                         │
+                      │ │ last_sync_at    │                         │
+                      │ │ created_at      │                         │
+                      │ │ updated_at      │                         │
+                      │ └─────────────────┘                         │
+                      │         │                                   │
+                      │         │                                   │
+                      │         ▼                                   ▼
+                      │ ┌─────────────────┐               ┌─────────────────┐
+                      │ │     ISSUES      │               │  KANBAN_ISSUES  │
+                      │ ├─────────────────┤               ├─────────────────┤
+                      │ │ id (PK)         │               │ id (PK)         │
+                      │ │ jira_id         │               │ jira_id         │
+                      │ │ jira_key        │               │ key             │
+                      │ │ sprint_id (FK)  │───────────────┤ │ kanban_board_id │─────┘
+                      │ │ summary         │               │ summary         │
+                      │ │ description     │               │ description     │
+                      │ │ issue_type      │               │ issue_type      │
+                      │ │ status          │               │ status          │
+                      │ │ priority        │               │ status_category │
+                      │ │ assignee_id     │               │ priority        │
+                      │ │ assignee_name   │               │ assignee_id     │
+                      │ │ reporter_id     │               │ assignee_name   │
+                      │ │ reporter_name   │               │ reporter_id     │
+                      │ │ story_points    │               │ reporter_name   │
+                      │ │ created         │               │ story_points    │
+                      │ │ updated         │               │ created         │
+                      │ │ resolved        │               │ updated         │
+                      │ │ parent_id       │               │ resolved        │
+                      │ │ parent_key      │               │ parent_id       │
+                      │ │ labels (JSONB)  │               │ parent_key      │
+                      │ │ components      │               │ labels (ARRAY)  │
+                      │ │ fix_versions    │               │ components      │
+                      │ │ last_sync_at    │               │ fix_versions    │
+                      │ │ created_at      │               │ column_id       │
+                      │ │ updated_at      │               │ column_name     │
+                      │ └─────────────────┘               │ swimlane_id     │
+                      │         │                         │ swimlane_name   │
+                      │         │                         │ rank            │
+                      │         │                         │ flagged         │
+                      │         │                         │ blocked_reason  │
+                      │         │                         │ last_sync_at    │
+                      │         │                         │ created_at      │
+                      │         │                         │ updated_at      │
+                      │         │                         └─────────────────┘
+                      │         │
+                      │         ▼
+                      │ ┌─────────────────┐
+                      │ │ ISSUE_CHANGELOG │
+                      │ ├─────────────────┤
+                      │ │ id (PK)         │
+                      │ │ issue_id (FK)   │─────────────────┘
+                      │ │ jira_issue_key  │
+                      │ │ change_date     │
+                      │ │ field           │
+                      │ │ from_value      │
+                      │ │ to_value        │
+                      │ │ from_sprint_id  │──┐
+                      │ │ to_sprint_id    │──┤ (Both reference SPRINTS)
+                      │ │ change_type     │  │
+                      │ │ author          │  │
+                      │ │ story_points_   │  │
+                      │ │ created_at      │  │
+                      │ │ updated_at      │  │
+                      │ └─────────────────┘  │
+                      └──────────────────────┘
+
+METRICS TABLES:
+═══════════════
+
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│  BOARD_METRICS  │    │ SPRINT_METRICS  │    │ KANBAN_METRICS  │
+├─────────────────┤    ├─────────────────┤    ├─────────────────┤
+│ id (PK)         │    │ id (PK)         │    │ id (PK)         │
+│ board_id (FK)   │──► │ sprint_id (FK)  │──► │ kanban_board_id │──►
+│ average_velocity│    │ velocity        │    │ calculated_at   │
+│ avg_churn_rate  │    │ churn_rate      │    │ total_issues    │
+│ avg_completion_ │    │ completion_rate │    │ todo_issues     │
+│ total_sprints   │    │ team_members    │    │ in_progress_    │
+│ active_sprints  │    │ total_story_pts │    │ done_issues     │
+│ completed_      │    │ completed_pts   │    │ blocked_issues  │
+│ total_story_pts │    │ added_story_pts │    │ flagged_issues  │
+│ avg_cycle_time  │    │ removed_pts     │    │ column_metrics  │
+│ avg_lead_time   │    │ total_issues    │    │ avg_cycle_time  │
+│ team_members    │    │ completed_      │    │ median_cycle_   │
+│ predicted_vel   │    │ added_issues    │    │ avg_lead_time   │
+│ velocity_trend  │    │ removed_issues  │    │ median_lead_    │
+│ calculated_at   │    │ avg_cycle_time  │    │ weekly_through  │
+│ created_at      │    │ avg_lead_time   │    │ monthly_through │
+│ updated_at      │    │ scope_change_%  │    │ wip_violations  │
+│ churn_rate_     │    │ calculated_at   │    │ wip_utilization │
+│ avg_defect_     │    │ created_at      │    │ avg_age_in_prog │
+│ avg_quality_    │    │ updated_at      │    │ oldest_issue_   │
+│ total_defects   │    │ issue_type_     │    │ flow_efficiency │
+└─────────────────┘    │ commentary      │    │ issue_type_     │
+   │                   │ defect_leakage  │    │ priority_       │
+   │                   │ quality_rate    │    │ assignee_       │
+   │                   │ total_defects   │    │ created_at      │
+   │                   │ completed_def   │    │ updated_at      │
+   │                   │ story_pts_      │    │ cycle_times     │
+   │                   │ replanning_rate │    │ lead_times      │
+   │                   │ replanning_cnt  │    └─────────────────┘
+   │                   │ replanning_from │
+   │                   │ replanning_to   │
+   │                   └─────────────────┘
+   │
+   └─── (References BOARDS table)
+
+OPERATIONAL TABLES:
+══════════════════
+
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│ SYNC_OPERATIONS │    │DISTRIBUTED_LOCKS│    │   MIGRATIONS    │
+├─────────────────┤    ├─────────────────┤    ├─────────────────┤
+│ id (PK)         │    │ id (PK)         │    │ id (PK)         │
+│ sync_type       │    │ lock_name       │    │ name            │
+│ start_time      │    │ pod_id          │    │ executed_at     │
+│ end_time        │    │ acquired_at     │    └─────────────────┘
+│ status          │    │ expires_at      │
+│ project_keys    │    │ renewed_at      │
+│ board_ids       │    │ is_active       │
+│ sprint_ids      │    │ created_at      │
+│ results (JSON)  │    │ updated_at      │
+│ error           │    └─────────────────┘
+│ created_at      │
+│ updated_at      │
+└─────────────────┘
+
+KEY:
+════
+(PK) = Primary Key
+(FK) = Foreign Key  
+──► = Foreign Key Relationship
+JSONB = JSON Binary format for efficient querying
+ARRAY = PostgreSQL array type
+```

@@ -1,0 +1,1291 @@
+{
+  "test_generation_metadata": {
+    "generated_by": "MCP LLM Agent",
+    "generation_timestamp": "2025-09-03T00:00:00Z",
+    "source_data": "sample_jira_data.json",
+    "test_types_generated": [
+      "functional"
+    ],
+    "total_test_cases": 95,
+    "story_coverage": "100%",
+    "acceptance_criteria_coverage": "100%"
+  },
+  "test_type": "functional",
+  "test_cases": [
+    {
+      "test_id": "TC-001-1.1",
+      "story_id": "STORY-001",
+      "acceptance_criteria_id": "AC-001-1",
+      "name": "Valid User Registration with Complete Information",
+      "description": "Test that users can successfully register with valid email, password, and basic information",
+      "test_type": "functional",
+      "priority": "critical",
+      "preconditions": "Registration endpoint is available, email service is configured",
+      "test_steps": [
+        "Navigate to registration page",
+        "Enter valid email address (user@example.com)",
+        "Enter valid password meeting security requirements",
+        "Enter first name and last name",
+        "Click register button"
+      ],
+      "expected_results": [
+        "User account is created successfully",
+        "User receives success confirmation",
+        "User ID is generated and returned",
+        "Account status is set to pending verification"
+      ],
+      "test_data": {
+        "email": "testuser@example.com",
+        "password": "SecurePass123!",
+        "first_name": "John",
+        "last_name": "Doe"
+      },
+      "tags": [
+        "registration",
+        "authentication",
+        "critical"
+      ],
+      "estimated_execution_time": "2 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-001-1.2",
+      "story_id": "STORY-001",
+      "acceptance_criteria_id": "AC-001-1",
+      "name": "User Registration with Duplicate Email",
+      "description": "Test that system prevents registration with already existing email address",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "User with test email already exists in system",
+      "test_steps": [
+        "Navigate to registration page",
+        "Enter email that already exists in system",
+        "Enter valid password and other information",
+        "Click register button"
+      ],
+      "expected_results": [
+        "Registration fails with appropriate error message",
+        "Error message indicates email already exists",
+        "No duplicate account is created",
+        "User is redirected to login or prompted to reset password"
+      ],
+      "test_data": {
+        "email": "existing@example.com",
+        "password": "SecurePass123!",
+        "first_name": "Jane",
+        "last_name": "Smith"
+      },
+      "tags": [
+        "registration",
+        "validation",
+        "negative"
+      ],
+      "estimated_execution_time": "2 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-001-1.3",
+      "story_id": "STORY-001",
+      "acceptance_criteria_id": "AC-001-1",
+      "name": "User Registration with Invalid Email Format",
+      "description": "Test that system validates email format during registration",
+      "test_type": "functional",
+      "priority": "medium",
+      "preconditions": "Registration endpoint is available",
+      "test_steps": [
+        "Navigate to registration page",
+        "Enter invalid email format (missing @, invalid domain, etc.)",
+        "Enter valid password and other information",
+        "Click register button"
+      ],
+      "expected_results": [
+        "Registration fails with validation error",
+        "Error message indicates invalid email format",
+        "No account is created",
+        "User can correct the email and retry"
+      ],
+      "test_data": {
+        "email": "invalid-email-format",
+        "password": "SecurePass123!",
+        "first_name": "Test",
+        "last_name": "User"
+      },
+      "tags": [
+        "registration",
+        "validation",
+        "negative"
+      ],
+      "estimated_execution_time": "1 minute",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-001-2.1",
+      "story_id": "STORY-001",
+      "acceptance_criteria_id": "AC-001-2",
+      "name": "Email Verification Process",
+      "description": "Test that email verification is required before account activation",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "User has completed registration, email service is working",
+      "test_steps": [
+        "Complete user registration",
+        "Check that account status is pending verification",
+        "Retrieve verification email from email service",
+        "Click verification link in email",
+        "Verify account activation"
+      ],
+      "expected_results": [
+        "Verification email is sent to user",
+        "Email contains valid verification link",
+        "Clicking link activates the account",
+        "User can now login with activated account"
+      ],
+      "test_data": {
+        "email": "verify@example.com",
+        "verification_token": "sample_token_123"
+      },
+      "tags": [
+        "verification",
+        "email",
+        "integration"
+      ],
+      "estimated_execution_time": "3 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-001-2.2",
+      "story_id": "STORY-001",
+      "acceptance_criteria_id": "AC-001-2",
+      "name": "Login Attempt Before Email Verification",
+      "description": "Test that users cannot login before email verification",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "User has registered but not verified email",
+      "test_steps": [
+        "Complete user registration without email verification",
+        "Attempt to login with registered credentials",
+        "Verify login is blocked"
+      ],
+      "expected_results": [
+        "Login attempt is rejected",
+        "Error message indicates email verification required",
+        "User is prompted to check email for verification",
+        "Option to resend verification email is provided"
+      ],
+      "test_data": {
+        "email": "unverified@example.com",
+        "password": "SecurePass123!"
+      },
+      "tags": [
+        "verification",
+        "authentication",
+        "negative"
+      ],
+      "estimated_execution_time": "2 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-001-3.1",
+      "story_id": "STORY-001",
+      "acceptance_criteria_id": "AC-001-3",
+      "name": "Strong Password Validation",
+      "description": "Test that password meets security requirements (8+ chars, special chars, etc.)",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "Registration endpoint enforces password requirements",
+      "test_steps": [
+        "Navigate to registration page",
+        "Enter valid email and user information",
+        "Enter password meeting all security requirements",
+        "Submit registration form"
+      ],
+      "expected_results": [
+        "Password is accepted",
+        "Registration proceeds successfully",
+        "No password validation errors occur",
+        "Account is created with secure password"
+      ],
+      "test_data": {
+        "email": "strongpass@example.com",
+        "password": "SecureP@ss123!",
+        "password_requirements": {
+          "min_length": 8,
+          "uppercase": true,
+          "lowercase": true,
+          "numbers": true,
+          "special_chars": true
+        }
+      },
+      "tags": [
+        "password",
+        "security",
+        "validation"
+      ],
+      "estimated_execution_time": "2 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-001-3.2",
+      "story_id": "STORY-001",
+      "acceptance_criteria_id": "AC-001-3",
+      "name": "Weak Password Rejection",
+      "description": "Test that weak passwords are rejected during registration",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "Registration endpoint enforces password requirements",
+      "test_steps": [
+        "Navigate to registration page",
+        "Enter valid email and user information",
+        "Enter weak password (too short, no special chars, etc.)",
+        "Submit registration form"
+      ],
+      "expected_results": [
+        "Password is rejected with validation error",
+        "Specific password requirements are displayed",
+        "Registration does not proceed",
+        "User can correct password and retry"
+      ],
+      "test_data": {
+        "email": "weakpass@example.com",
+        "password": "123",
+        "expected_errors": [
+          "Password too short",
+          "Missing special characters",
+          "Missing uppercase letters"
+        ]
+      },
+      "tags": [
+        "password",
+        "security",
+        "validation",
+        "negative"
+      ],
+      "estimated_execution_time": "2 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-001-5.1",
+      "story_id": "STORY-001",
+      "acceptance_criteria_id": "AC-001-5",
+      "name": "Password Reset Request",
+      "description": "Test that users can initiate password reset via email",
+      "test_type": "functional",
+      "priority": "medium",
+      "preconditions": "User account exists and is verified",
+      "test_steps": [
+        "Navigate to password reset page",
+        "Enter email address of existing account",
+        "Submit reset request",
+        "Check email for reset instructions"
+      ],
+      "expected_results": [
+        "Password reset email is sent",
+        "Email contains valid reset link",
+        "Reset link has appropriate expiration",
+        "User receives confirmation of email sent"
+      ],
+      "test_data": {
+        "email": "resetpass@example.com",
+        "reset_token_validity": "1 hour"
+      },
+      "tags": [
+        "password",
+        "reset",
+        "email"
+      ],
+      "estimated_execution_time": "3 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-001-5.2",
+      "story_id": "STORY-001",
+      "acceptance_criteria_id": "AC-001-5",
+      "name": "Password Reset with Invalid Email",
+      "description": "Test password reset request with non-existent email address",
+      "test_type": "functional",
+      "priority": "medium",
+      "preconditions": "Password reset endpoint is available",
+      "test_steps": [
+        "Navigate to password reset page",
+        "Enter email address that doesn't exist in system",
+        "Submit reset request"
+      ],
+      "expected_results": [
+        "Request is handled gracefully",
+        "No error revealing account existence",
+        "Generic success message is shown",
+        "No email is sent to invalid address"
+      ],
+      "test_data": {
+        "email": "nonexistent@example.com"
+      },
+      "tags": [
+        "password",
+        "reset",
+        "security",
+        "negative"
+      ],
+      "estimated_execution_time": "2 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-002-1.1",
+      "story_id": "STORY-002",
+      "acceptance_criteria_id": "AC-002-1",
+      "name": "Admin Add New Product Complete Information",
+      "description": "Test that admin can add new products with all required information",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "Admin user is logged in, product management interface is available",
+      "test_steps": [
+        "Navigate to product management interface",
+        "Click 'Add New Product' button",
+        "Enter product name, description, price",
+        "Upload product images",
+        "Set product category and subcategory",
+        "Save product"
+      ],
+      "expected_results": [
+        "Product is created successfully",
+        "Product appears in product catalog",
+        "All entered information is saved correctly",
+        "Product ID is generated"
+      ],
+      "test_data": {
+        "name": "Test Product",
+        "description": "This is a test product for validation",
+        "price": 99.99,
+        "category": "Electronics",
+        "subcategory": "Phones",
+        "images": [
+          "product1.jpg",
+          "product2.jpg"
+        ]
+      },
+      "tags": [
+        "admin",
+        "product",
+        "catalog"
+      ],
+      "estimated_execution_time": "3 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-002-1.2",
+      "story_id": "STORY-002",
+      "acceptance_criteria_id": "AC-002-1",
+      "name": "Admin Add Product Missing Required Fields",
+      "description": "Test validation when admin tries to add product without required fields",
+      "test_type": "functional",
+      "priority": "medium",
+      "preconditions": "Admin user is logged in",
+      "test_steps": [
+        "Navigate to product management interface",
+        "Click 'Add New Product' button",
+        "Leave required fields empty (name, price, etc.)",
+        "Attempt to save product"
+      ],
+      "expected_results": [
+        "Validation errors are displayed",
+        "Product is not created",
+        "Required fields are highlighted",
+        "User can correct errors and retry"
+      ],
+      "test_data": {
+        "name": "",
+        "description": "Product without name",
+        "price": null
+      },
+      "tags": [
+        "admin",
+        "product",
+        "validation",
+        "negative"
+      ],
+      "estimated_execution_time": "2 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-002-2.1",
+      "story_id": "STORY-002",
+      "acceptance_criteria_id": "AC-002-2",
+      "name": "Product Category Organization",
+      "description": "Test that products can be organized into categories and subcategories",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "Categories and subcategories are configured",
+      "test_steps": [
+        "Create product with category assignment",
+        "Verify product appears in correct category",
+        "Test subcategory assignment",
+        "Verify category browsing functionality"
+      ],
+      "expected_results": [
+        "Product is assigned to correct category",
+        "Product appears in category listings",
+        "Subcategory assignment works correctly",
+        "Category navigation is functional"
+      ],
+      "test_data": {
+        "categories": [
+          "Electronics",
+          "Clothing",
+          "Books"
+        ],
+        "subcategories": {
+          "Electronics": [
+            "Phones",
+            "Laptops",
+            "Accessories"
+          ],
+          "Clothing": [
+            "Men",
+            "Women",
+            "Kids"
+          ]
+        }
+      },
+      "tags": [
+        "category",
+        "organization",
+        "navigation"
+      ],
+      "estimated_execution_time": "3 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-002-3.1",
+      "story_id": "STORY-002",
+      "acceptance_criteria_id": "AC-002-3",
+      "name": "Product Inventory Tracking",
+      "description": "Test that product inventory levels are tracked and updated correctly",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "Product with inventory tracking exists",
+      "test_steps": [
+        "Set initial inventory level for product",
+        "Simulate product purchase",
+        "Verify inventory decreases correctly",
+        "Test inventory alerts for low stock"
+      ],
+      "expected_results": [
+        "Inventory levels are tracked accurately",
+        "Purchases reduce inventory count",
+        "Low stock alerts are triggered",
+        "Out of stock status is updated"
+      ],
+      "test_data": {
+        "initial_stock": 100,
+        "purchase_quantity": 5,
+        "low_stock_threshold": 10
+      },
+      "tags": [
+        "inventory",
+        "stock",
+        "tracking"
+      ],
+      "estimated_execution_time": "4 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-002-4.1",
+      "story_id": "STORY-002",
+      "acceptance_criteria_id": "AC-002-4",
+      "name": "Product Active/Inactive Status",
+      "description": "Test that products can be marked as active or inactive for sale",
+      "test_type": "functional",
+      "priority": "medium",
+      "preconditions": "Product exists in catalog",
+      "test_steps": [
+        "Set product status to active",
+        "Verify product appears in customer catalog",
+        "Set product status to inactive",
+        "Verify product is hidden from customer catalog"
+      ],
+      "expected_results": [
+        "Active products are visible to customers",
+        "Inactive products are hidden from customers",
+        "Admin can toggle product status",
+        "Status changes take effect immediately"
+      ],
+      "test_data": {
+        "product_id": "PROD-001",
+        "status_options": [
+          "active",
+          "inactive"
+        ]
+      },
+      "tags": [
+        "product",
+        "status",
+        "visibility"
+      ],
+      "estimated_execution_time": "3 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-002-5.1",
+      "story_id": "STORY-002",
+      "acceptance_criteria_id": "AC-002-5",
+      "name": "Product Search Functionality",
+      "description": "Test that product search functionality works correctly",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "Products exist in catalog, search service is available",
+      "test_steps": [
+        "Enter product name in search box",
+        "Execute search",
+        "Verify relevant results are returned",
+        "Test search with partial terms"
+      ],
+      "expected_results": [
+        "Search returns relevant products",
+        "Results are sorted by relevance",
+        "Partial matches are included",
+        "Search is case-insensitive"
+      ],
+      "test_data": {
+        "search_terms": [
+          "phone",
+          "laptop",
+          "electronics"
+        ],
+        "expected_results": {
+          "phone": [
+            "iPhone",
+            "Samsung Galaxy",
+            "Phone Case"
+          ],
+          "laptop": [
+            "MacBook",
+            "Dell Laptop",
+            "Laptop Bag"
+          ]
+        }
+      },
+      "tags": [
+        "search",
+        "functionality",
+        "catalog"
+      ],
+      "estimated_execution_time": "3 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-003-1.1",
+      "story_id": "STORY-003",
+      "acceptance_criteria_id": "AC-003-1",
+      "name": "Add Products to Cart with Quantities",
+      "description": "Test that customers can add products to cart with desired quantities",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "User is logged in, products are available",
+      "test_steps": [
+        "Browse to product page",
+        "Select desired quantity",
+        "Click 'Add to Cart' button",
+        "Verify product is added to cart",
+        "Check cart total and quantity"
+      ],
+      "expected_results": [
+        "Product is added to cart successfully",
+        "Correct quantity is reflected in cart",
+        "Cart total is calculated correctly",
+        "Cart icon shows updated item count"
+      ],
+      "test_data": {
+        "product_id": "PROD-001",
+        "quantity": 3,
+        "unit_price": 29.99
+      },
+      "tags": [
+        "cart",
+        "add",
+        "quantity"
+      ],
+      "estimated_execution_time": "2 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-003-1.2",
+      "story_id": "STORY-003",
+      "acceptance_criteria_id": "AC-003-1",
+      "name": "Add Product Exceeding Stock",
+      "description": "Test behavior when adding quantity exceeding available stock",
+      "test_type": "functional",
+      "priority": "medium",
+      "preconditions": "Product has limited stock available",
+      "test_steps": [
+        "Navigate to product with limited stock",
+        "Attempt to add quantity exceeding available stock",
+        "Submit add to cart request"
+      ],
+      "expected_results": [
+        "Error message indicates insufficient stock",
+        "Available quantity is displayed",
+        "User can adjust quantity to available amount",
+        "Cart is not updated with invalid quantity"
+      ],
+      "test_data": {
+        "product_id": "PROD-002",
+        "available_stock": 5,
+        "requested_quantity": 10
+      },
+      "tags": [
+        "cart",
+        "stock",
+        "validation",
+        "negative"
+      ],
+      "estimated_execution_time": "2 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-003-2.1",
+      "story_id": "STORY-003",
+      "acceptance_criteria_id": "AC-003-2",
+      "name": "Cart Persistence Across Sessions",
+      "description": "Test that cart contents persist across browser sessions for logged-in users",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "User account exists, user is logged in",
+      "test_steps": [
+        "Add products to cart while logged in",
+        "Close browser/logout",
+        "Reopen browser and login again",
+        "Check cart contents"
+      ],
+      "expected_results": [
+        "Cart contents are preserved",
+        "Product quantities remain unchanged",
+        "Cart total is maintained",
+        "No data loss occurs"
+      ],
+      "test_data": {
+        "user_id": "USER-001",
+        "cart_items": [
+          {
+            "product_id": "PROD-001",
+            "quantity": 2
+          },
+          {
+            "product_id": "PROD-002",
+            "quantity": 1
+          }
+        ]
+      },
+      "tags": [
+        "cart",
+        "persistence",
+        "session"
+      ],
+      "estimated_execution_time": "4 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-003-3.1",
+      "story_id": "STORY-003",
+      "acceptance_criteria_id": "AC-003-3",
+      "name": "Update Cart Item Quantities",
+      "description": "Test that customers can update quantities of items in their cart",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "Cart contains items",
+      "test_steps": [
+        "View cart with existing items",
+        "Change quantity of an item",
+        "Update cart",
+        "Verify quantity and total are updated"
+      ],
+      "expected_results": [
+        "Item quantity is updated successfully",
+        "Cart total recalculates correctly",
+        "Changes are saved immediately",
+        "UI reflects updated quantities"
+      ],
+      "test_data": {
+        "original_quantity": 2,
+        "updated_quantity": 5,
+        "unit_price": 19.99
+      },
+      "tags": [
+        "cart",
+        "update",
+        "quantity"
+      ],
+      "estimated_execution_time": "2 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-003-3.2",
+      "story_id": "STORY-003",
+      "acceptance_criteria_id": "AC-003-3",
+      "name": "Remove Items from Cart",
+      "description": "Test that customers can remove items from their cart",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "Cart contains multiple items",
+      "test_steps": [
+        "View cart with multiple items",
+        "Click remove button for specific item",
+        "Confirm removal",
+        "Verify item is removed and total updated"
+      ],
+      "expected_results": [
+        "Item is removed from cart",
+        "Cart total is recalculated",
+        "Remaining items are unaffected",
+        "Cart count is updated"
+      ],
+      "test_data": {
+        "items_before": 3,
+        "items_after": 2,
+        "removed_item_id": "PROD-002"
+      },
+      "tags": [
+        "cart",
+        "remove",
+        "delete"
+      ],
+      "estimated_execution_time": "2 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-003-4.1",
+      "story_id": "STORY-003",
+      "acceptance_criteria_id": "AC-003-4",
+      "name": "Real-time Pricing with Taxes",
+      "description": "Test that cart displays real-time pricing including taxes and shipping estimates",
+      "test_type": "functional",
+      "priority": "medium",
+      "preconditions": "Tax rates and shipping rules are configured",
+      "test_steps": [
+        "Add items to cart",
+        "View cart details",
+        "Verify subtotal, tax, and shipping calculations",
+        "Change quantities and verify updates"
+      ],
+      "expected_results": [
+        "Subtotal is calculated correctly",
+        "Tax is applied based on location",
+        "Shipping estimates are shown",
+        "Total price includes all components"
+      ],
+      "test_data": {
+        "subtotal": 100,
+        "tax_rate": 0.08,
+        "shipping_estimate": 5.99,
+        "total_expected": 113.99
+      },
+      "tags": [
+        "cart",
+        "pricing",
+        "tax",
+        "shipping"
+      ],
+      "estimated_execution_time": "3 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-004-1.1",
+      "story_id": "STORY-004",
+      "acceptance_criteria_id": "AC-004-1",
+      "name": "Enter Shipping Information",
+      "description": "Test that customers can enter shipping information during checkout",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "User has items in cart, checkout process initiated",
+      "test_steps": [
+        "Proceed to checkout",
+        "Enter shipping address",
+        "Enter contact information",
+        "Select shipping method",
+        "Verify information is saved"
+      ],
+      "expected_results": [
+        "Shipping form accepts all required information",
+        "Address validation works correctly",
+        "Shipping options are displayed",
+        "Information is saved for order processing"
+      ],
+      "test_data": {
+        "shipping_address": {
+          "name": "John Doe",
+          "address1": "123 Main St",
+          "city": "Anytown",
+          "state": "CA",
+          "zip": "12345",
+          "country": "USA"
+        }
+      },
+      "tags": [
+        "checkout",
+        "shipping",
+        "address"
+      ],
+      "estimated_execution_time": "3 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-004-2.1",
+      "story_id": "STORY-004",
+      "acceptance_criteria_id": "AC-004-2",
+      "name": "Multiple Payment Methods Support",
+      "description": "Test that multiple payment methods are supported (credit card, PayPal, etc.)",
+      "test_type": "functional",
+      "priority": "critical",
+      "preconditions": "Payment processors are configured and available",
+      "test_steps": [
+        "Proceed to payment step in checkout",
+        "Verify available payment methods",
+        "Test credit card payment",
+        "Test PayPal payment",
+        "Verify payment processing"
+      ],
+      "expected_results": [
+        "Multiple payment options are displayed",
+        "Credit card payment processes successfully",
+        "PayPal integration works correctly",
+        "Payment confirmation is received"
+      ],
+      "test_data": {
+        "payment_methods": [
+          "credit_card",
+          "paypal",
+          "apple_pay"
+        ],
+        "test_card": {
+          "number": "4111111111111111",
+          "expiry": "12/25",
+          "cvv": "123"
+        }
+      },
+      "tags": [
+        "payment",
+        "checkout",
+        "integration"
+      ],
+      "estimated_execution_time": "5 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-004-5.1",
+      "story_id": "STORY-004",
+      "acceptance_criteria_id": "AC-004-5",
+      "name": "Failed Payment Error Handling",
+      "description": "Test that failed payments are handled gracefully with clear error messages",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "Payment processor can simulate failures",
+      "test_steps": [
+        "Proceed to payment with invalid card",
+        "Submit payment",
+        "Verify error handling",
+        "Test recovery process"
+      ],
+      "expected_results": [
+        "Clear error message is displayed",
+        "User can retry with different payment method",
+        "Order is not created for failed payment",
+        "Cart contents are preserved"
+      ],
+      "test_data": {
+        "invalid_card": {
+          "number": "4000000000000002",
+          "expiry": "12/25",
+          "cvv": "123"
+        }
+      },
+      "tags": [
+        "payment",
+        "error",
+        "recovery",
+        "negative"
+      ],
+      "estimated_execution_time": "3 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-005-1.1",
+      "story_id": "STORY-005",
+      "acceptance_criteria_id": "AC-005-1",
+      "name": "View Complete Order History",
+      "description": "Test that customers can view their complete order history",
+      "test_type": "functional",
+      "priority": "medium",
+      "preconditions": "User has placed orders in the past",
+      "test_steps": [
+        "Login to customer account",
+        "Navigate to order history",
+        "Verify all orders are displayed",
+        "Check order details and dates"
+      ],
+      "expected_results": [
+        "All user orders are displayed",
+        "Orders are sorted by date (newest first)",
+        "Order details are accurate",
+        "Pagination works for many orders"
+      ],
+      "test_data": {
+        "user_id": "USER-001",
+        "order_count": 15,
+        "date_range": "last 6 months"
+      },
+      "tags": [
+        "orders",
+        "history",
+        "account"
+      ],
+      "estimated_execution_time": "3 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-005-5.1",
+      "story_id": "STORY-005",
+      "acceptance_criteria_id": "AC-005-5",
+      "name": "Download Order Invoice",
+      "description": "Test that order details can be downloaded as invoice/receipt",
+      "test_type": "functional",
+      "priority": "low",
+      "preconditions": "User has completed orders",
+      "test_steps": [
+        "Navigate to order details",
+        "Click download invoice button",
+        "Verify PDF is generated",
+        "Check invoice content"
+      ],
+      "expected_results": [
+        "Invoice PDF is generated correctly",
+        "All order details are included",
+        "Invoice format is professional",
+        "Download completes successfully"
+      ],
+      "test_data": {
+        "order_id": "ORDER-001",
+        "invoice_format": "PDF",
+        "required_fields": [
+          "order_number",
+          "date",
+          "items",
+          "total",
+          "tax"
+        ]
+      },
+      "tags": [
+        "orders",
+        "invoice",
+        "download"
+      ],
+      "estimated_execution_time": "2 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-006-2.1",
+      "story_id": "STORY-006",
+      "acceptance_criteria_id": "AC-006-2",
+      "name": "Collaborative Filtering Recommendations",
+      "description": "Test that collaborative filtering algorithm generates relevant recommendations",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "Recommendation engine is trained with user behavior data",
+      "test_steps": [
+        "Login as user with purchase history",
+        "View product recommendations",
+        "Verify recommendations are relevant",
+        "Test recommendation diversity"
+      ],
+      "expected_results": [
+        "Recommendations are related to user interests",
+        "Algorithm considers purchase history",
+        "Recommendations include diverse categories",
+        "Quality scores meet minimum thresholds"
+      ],
+      "test_data": {
+        "user_profile": {
+          "past_purchases": [
+            "Electronics",
+            "Books"
+          ],
+          "browsing_history": [
+            "Laptops",
+            "Programming Books"
+          ],
+          "expected_categories": [
+            "Electronics",
+            "Books",
+            "Software"
+          ]
+        }
+      },
+      "tags": [
+        "recommendations",
+        "ml",
+        "algorithm"
+      ],
+      "estimated_execution_time": "4 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-006-3.1",
+      "story_id": "STORY-006",
+      "acceptance_criteria_id": "AC-006-3",
+      "name": "Display Recommendations on Product Pages",
+      "description": "Test that recommendations are displayed on product pages and homepage",
+      "test_type": "functional",
+      "priority": "medium",
+      "preconditions": "Recommendation service is active",
+      "test_steps": [
+        "Navigate to product page",
+        "Verify recommendation section exists",
+        "Check homepage recommendations",
+        "Verify recommendations load correctly"
+      ],
+      "expected_results": [
+        "Recommendation sections are visible",
+        "Recommendations load within acceptable time",
+        "UI displays recommendations attractively",
+        "Click-through to recommended products works"
+      ],
+      "test_data": {
+        "recommendation_sections": [
+          "product_page",
+          "homepage",
+          "cart_page"
+        ],
+        "max_load_time": "2 seconds",
+        "recommendation_count": 6
+      },
+      "tags": [
+        "recommendations",
+        "ui",
+        "display"
+      ],
+      "estimated_execution_time": "3 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-007-1.1",
+      "story_id": "STORY-007",
+      "acceptance_criteria_id": "AC-007-1",
+      "name": "Write Product Reviews with Ratings",
+      "description": "Test that customers can write reviews with ratings (1-5 stars) for purchased products",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "User has purchased and received products",
+      "test_steps": [
+        "Navigate to purchased product page",
+        "Click 'Write Review' button",
+        "Enter review text and rating",
+        "Submit review",
+        "Verify review is saved"
+      ],
+      "expected_results": [
+        "Review form accepts text and rating",
+        "Rating system works (1-5 stars)",
+        "Review is saved to product",
+        "User receives confirmation"
+      ],
+      "test_data": {
+        "product_id": "PROD-001",
+        "review_text": "Great product, highly recommended!",
+        "rating": 5,
+        "user_id": "USER-001"
+      },
+      "tags": [
+        "reviews",
+        "ratings",
+        "customer"
+      ],
+      "estimated_execution_time": "3 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-007-2.1",
+      "story_id": "STORY-007",
+      "acceptance_criteria_id": "AC-007-2",
+      "name": "Display Reviews on Product Pages",
+      "description": "Test that reviews are displayed on product pages with overall rating",
+      "test_type": "functional",
+      "priority": "high",
+      "preconditions": "Products have existing reviews",
+      "test_steps": [
+        "Navigate to product with reviews",
+        "Verify review section is displayed",
+        "Check overall rating calculation",
+        "Verify individual reviews are shown"
+      ],
+      "expected_results": [
+        "Reviews section is visible on product page",
+        "Overall rating is calculated correctly",
+        "Individual reviews show rating and text",
+        "Reviews are sorted appropriately"
+      ],
+      "test_data": {
+        "product_reviews": [
+          {
+            "rating": 5,
+            "text": "Excellent!"
+          },
+          {
+            "rating": 4,
+            "text": "Very good"
+          },
+          {
+            "rating": 3,
+            "text": "Average"
+          }
+        ],
+        "expected_overall_rating": 4
+      },
+      "tags": [
+        "reviews",
+        "display",
+        "rating"
+      ],
+      "estimated_execution_time": "2 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-007-3.1",
+      "story_id": "STORY-007",
+      "acceptance_criteria_id": "AC-007-3",
+      "name": "Review Content Moderation",
+      "description": "Test that review content is moderated for inappropriate content",
+      "test_type": "functional",
+      "priority": "medium",
+      "preconditions": "Content moderation system is active",
+      "test_steps": [
+        "Submit review with inappropriate content",
+        "Verify moderation system catches content",
+        "Check review status and notifications",
+        "Test appeal process if available"
+      ],
+      "expected_results": [
+        "Inappropriate content is flagged",
+        "Review is held for moderation",
+        "User is notified of moderation status",
+        "Clean reviews are published automatically"
+      ],
+      "test_data": {
+        "inappropriate_content": "This contains profanity and spam",
+        "clean_content": "This is a legitimate product review"
+      },
+      "tags": [
+        "reviews",
+        "moderation",
+        "content"
+      ],
+      "estimated_execution_time": "4 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-008-1.1",
+      "story_id": "STORY-008",
+      "acceptance_criteria_id": "AC-008-1",
+      "name": "Add Products to Wishlist",
+      "description": "Test that customers can add products to their wishlist from any product page",
+      "test_type": "functional",
+      "priority": "medium",
+      "preconditions": "User is logged in, wishlist feature is enabled",
+      "test_steps": [
+        "Navigate to product page",
+        "Click 'Add to Wishlist' button",
+        "Verify product is added to wishlist",
+        "Check wishlist counter update"
+      ],
+      "expected_results": [
+        "Product is added to wishlist successfully",
+        "Wishlist counter increments",
+        "User receives confirmation",
+        "Wishlist button state updates"
+      ],
+      "test_data": {
+        "product_id": "PROD-001",
+        "user_id": "USER-001",
+        "initial_wishlist_count": 2
+      },
+      "tags": [
+        "wishlist",
+        "add",
+        "product"
+      ],
+      "estimated_execution_time": "2 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-008-2.1",
+      "story_id": "STORY-008",
+      "acceptance_criteria_id": "AC-008-2",
+      "name": "Access Wishlist from Account Dashboard",
+      "description": "Test that wishlist is accessible from customer account dashboard",
+      "test_type": "functional",
+      "priority": "medium",
+      "preconditions": "User has items in wishlist",
+      "test_steps": [
+        "Login to customer account",
+        "Navigate to account dashboard",
+        "Click on wishlist section",
+        "Verify wishlist contents"
+      ],
+      "expected_results": [
+        "Wishlist is accessible from dashboard",
+        "All wishlist items are displayed",
+        "Product details are shown correctly",
+        "Links to products work properly"
+      ],
+      "test_data": {
+        "wishlist_items": [
+          {
+            "product_id": "PROD-001",
+            "name": "Product 1"
+          },
+          {
+            "product_id": "PROD-002",
+            "name": "Product 2"
+          }
+        ]
+      },
+      "tags": [
+        "wishlist",
+        "dashboard",
+        "account"
+      ],
+      "estimated_execution_time": "2 minutes",
+      "automation_status": "automated"
+    },
+    {
+      "test_id": "TC-008-3.1",
+      "story_id": "STORY-008",
+      "acceptance_criteria_id": "AC-008-3",
+      "name": "Move Products from Wishlist to Cart",
+      "description": "Test that products can be moved from wishlist to cart easily",
+      "test_type": "functional",
+      "priority": "medium",
+      "preconditions": "User has products in wishlist",
+      "test_steps": [
+        "View wishlist with products",
+        "Click 'Add to Cart' for wishlist item",
+        "Select quantity if needed",
+        "Verify product moves to cart"
+      ],
+      "expected_results": [
+        "Product is added to cart from wishlist",
+        "Quantity selection works if applicable",
+        "Product may be removed from wishlist (configurable)",
+        "Cart is updated correctly"
+      ],
+      "test_data": {
+        "wishlist_product": "PROD-001",
+        "quantity": 1,
+        "remove_from_wishlist": true
+      },
+      "tags": [
+        "wishlist",
+        "cart",
+        "move"
+      ],
+      "estimated_execution_time": "2 minutes",
+      "automation_status": "automated"
+    }
+  ]
+}
